@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sarkari scheme finder</title>
+<meta name="description" content="Answer 8 quick questions in Hindi or English and see which central government schemes you may qualify for, with links to official pages.">
+<meta name="theme-color" content="#f5a03a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fffaf2,#17130e);--ink:light-dark(#1c1208,#f4ede2);--soft:light-dark(#6b5a45,#b9a990);
+--band:light-dark(#f5a03a,#a85a12);--bandink:light-dark(#1c1208,#fff6ea);
+--card:light-dark(#ffffff,#231c14);--line:light-dark(#eadfce,#3a3024);
+--go:light-dark(#0b6b46,#2fb582);--goink:light-dark(#ffffff,#08130e);--golt:light-dark(#e3f4ec,#123325);
+--chk:light-dark(#8a4b00,#f0b15e);--chklt:light-dark(#fdf0dc,#3a2a12);
+--link:light-dark(#2b3a8f,#9fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 Mukta,"Noto Sans Devanagari","Nirmala UI",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:var(--bandink);padding:18px max(5vw,16px) 26px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;max-width:720px;margin:0 auto 14px}
+.tag{font-size:14px;opacity:.85}
+.lang{display:flex;border:2px solid var(--bandink);border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:transparent;color:var(--bandink);font:600 15px Mukta,sans-serif;min-height:40px;padding:0 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--bandink);color:var(--band)}
+h1{font-size:clamp(30px,7vw,44px);line-height:1.08;margin:0 auto 8px;max-width:720px;font-weight:800}
+header p{margin:0 auto;max-width:720px;font-size:17px}
+main{max-width:720px;margin:-14px auto 0;padding:0 16px 40px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 18px 22px;box-shadow:0 6px 20px rgba(60,30,0,.08)}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-bottom:10px}
+.bar i{display:block;height:100%;background:var(--go);border-radius:9px;transition:width .25s}
+.step{font-size:14px;color:var(--soft);margin:0 0 4px}
+h2{font-size:clamp(23px,5vw,28px);line-height:1.2;margin:0 0 14px}
+.hint{color:var(--soft);font-size:15px;margin:-8px 0 12px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;min-height:54px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:600 17px/1.3 Mukta,sans-serif;cursor:pointer}
+.opt:hover{border-color:var(--go)}
+.opt[aria-pressed=true],.opt[aria-checked=true]{border-color:var(--go);background:var(--golt)}
+.opt .tick{flex:none;width:24px;height:24px;border:2px solid var(--soft);border-radius:7px;display:grid;place-items:center;font-size:16px;line-height:1}
+.opt[aria-checked=true] .tick{background:var(--go);border-color:var(--go);color:var(--goink)}
+input[type=number]{width:100%;font:600 24px Mukta,sans-serif;padding:10px 14px;min-height:56px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink)}
+input[type=number]:focus{border-color:var(--go);outline:none}
+.err{color:#c0392b;font-size:15px;min-height:22px;margin:6px 0 0}
+.nav{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
+.btn{min-height:50px;padding:0 22px;border-radius:12px;border:2px solid var(--go);background:var(--go);color:var(--goink);font:700 17px Mukta,sans-serif;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.grow{flex:1}
+button:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.note{background:var(--chklt);border-radius:14px;padding:12px 14px;font-size:15px;margin:0 0 16px}
+.sum{display:flex;gap:10px;margin:4px 0 18px;flex-wrap:wrap}
+.sum div{flex:1 1 140px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.sum b{display:block;font-size:34px;line-height:1}
+.sum .a b{color:var(--go)}.sum .c b{color:var(--chk)}
+h3{font-size:20px;margin:22px 0 10px}
+.list{display:grid;gap:12px}
+.s{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}
+.s .k{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px;margin-bottom:4px}
+.pill{padding:2px 10px;border-radius:999px;font-weight:600}
+.pill.a{background:var(--golt);color:var(--go)}.pill.c{background:var(--chklt);color:var(--chk)}
+.cat{color:var(--soft)}
+.s h4{margin:0 0 4px;font-size:19px;line-height:1.25}
+.s p{margin:0 0 6px}
+.s .why{font-size:15px}
+.s .chk{font-size:14px;color:var(--soft)}
+.s a{color:var(--link);font-weight:600;display:inline-flex;align-items:center;min-height:40px}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+footer{max-width:720px;margin:0 auto;padding:0 16px 40px;color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <span class="tag" id="tag">Independent helper · not a government website</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button id="l-hi" type="button" aria-pressed="false">हिंदी</button>
+      <button id="l-en" type="button" aria-pressed="true">English</button>
+    </div>
+  </div>
+  <h1 id="h1">Which government schemes fit you?</h1>
+  <p id="sub">Answer 8 quick questions. Nothing you enter leaves your phone.</p>
+</header>
+<main><div class="box" id="app" aria-live="polite"></div></main>
+<footer id="foot">Covers 30 central government schemes. Rules checked on official government sites in December 2026. State schemes are not included yet.</footer>
+
+<script>
+//<data>
+const T={
+en:{tag:"Independent helper · not a government website",h1:"Which government schemes fit you?",sub:"Answer 8 quick questions. Nothing you enter leaves your phone.",
+foot:"Covers 30 central government schemes. Rules checked on official government sites in December 2026. State schemes are not included yet.",
+of:(a,b)=>`Question ${a} of ${b}`,next:"Next",back:"Back",see:"See my schemes",again:"Start again",change:"Change answers",copy:"Copy list",copied:"Copied",copyfail:"Couldn't copy here",
+ageph:"Age in years",ageerr:"Enter an age between 1 and 110",
+q:{age:"How old are you?",gender:"You are a…",area:"Where do you live?",occ:"What is your main work?",inc:"Your family's total income in a year?",ration:"Which ration card does your family have?",caste:"Your social category",flags:"Tick everything that is true"},
+flaghint:"Skip this if none apply.",
+o:{gender:["Woman","Man","Other"],area:["Village","Town or city"],
+occ:["Farmer, on my own land","Farmer, on rented land or sharecropping","Daily-wage or unorganised worker (construction, domestic, factory…)","Street vendor","Artisan (carpenter, tailor, barber, potter…)","Shop or small business","Student","Salaried job, private","Government job","Homemaker","Looking for work","Retired or not working"],
+inc:["Up to ₹1 lakh","₹1 – 2.5 lakh","₹2.5 – 3 lakh","₹3 – 6 lakh","₹6 – 8 lakh","₹8 – 9 lakh","More than ₹9 lakh"],
+ration:["Antyodaya (AAY) card","Priority household (BPL / PHH) card","Other card or no card","Not sure"],
+caste:["SC","ST","OBC / EBC / DNT","General","Prefer not to say"],
+flags:{tax:"I pay income tax",epf:"I'm in EPF, ESIC or NPS",dis:"I have a disability of 40% or more",preg:"I'm pregnant",widow:"I'm a widow",girl:"I have a daughter under 10",nopucca:"My family has no pucca house",nolpg:"My home has no LPG gas connection",own:"We own our house",nobank:"I don't have a bank account"}},
+res:n=>n==1?"1 scheme may fit you":`${n} schemes may fit you`,likely:"Likely fits",check:"Worth checking",why:"Why: ",chk:"Check: ",link:"Official page",
+disc:"This is guidance only, based on your answers and the main central rules. Confirm eligibility on the official page or at your nearest Common Service Centre before applying. Applying is free, so never pay an agent.",
+none:"No scheme matched these answers. Try changing an answer.",
+cats:{health:"Health",farm:"Farmers",home:"Housing",money:"Pension & insurance",bank:"Banking",food:"Food",work:"Work",biz:"Business loans",edu:"Education",women:"Women & girls",dis:"Disability",energy:"Electricity"},
+share:"Schemes I may qualify for (check each official page):"},
+hi:{tag:"स्वतंत्र सहायक · सरकारी वेबसाइट नहीं",h1:"आपके लिए कौन-सी सरकारी योजनाएँ हैं?",sub:"8 छोटे सवालों के जवाब दें। आपकी कोई जानकारी फ़ोन से बाहर नहीं जाती।",
+foot:"केंद्र सरकार की 30 योजनाएँ शामिल हैं। नियम दिसंबर 2026 में आधिकारिक सरकारी साइटों पर जाँचे गए। राज्य योजनाएँ अभी शामिल नहीं हैं।",
+of:(a,b)=>`सवाल ${a} / ${b}`,next:"आगे",back:"पीछे",see:"मेरी योजनाएँ देखें",again:"फिर से शुरू करें",change:"जवाब बदलें",copy:"सूची कॉपी करें",copied:"कॉपी हो गई",copyfail:"यहाँ कॉपी नहीं हो सका",
+ageph:"उम्र (साल में)",ageerr:"1 से 110 के बीच उम्र लिखें",
+q:{age:"आपकी उम्र कितनी है?",gender:"आप हैं…",area:"आप कहाँ रहते हैं?",occ:"आपका मुख्य काम क्या है?",inc:"आपके परिवार की कुल सालाना आय?",ration:"आपके परिवार के पास कौन-सा राशन कार्ड है?",caste:"आपकी सामाजिक श्रेणी",flags:"जो भी सच हो, उन पर टिक करें"},
+flaghint:"कोई लागू न हो तो सीधे आगे बढ़ें।",
+o:{gender:["महिला","पुरुष","अन्य"],area:["गाँव","कस्बा या शहर"],
+occ:["किसान, अपनी ज़मीन पर","किसान, किराए या बटाई की ज़मीन पर","दिहाड़ी या असंगठित कामगार (निर्माण, घरेलू, फ़ैक्टरी…)","रेहड़ी-पटरी विक्रेता","कारीगर (बढ़ई, दर्ज़ी, नाई, कुम्हार…)","दुकान या छोटा कारोबार","विद्यार्थी","निजी नौकरी","सरकारी नौकरी","गृहिणी / घर का काम","काम की तलाश में","सेवानिवृत्त या काम नहीं करते"],
+inc:["₹1 लाख तक","₹1 – 2.5 लाख","₹2.5 – 3 लाख","₹3 – 6 लाख","₹6 – 8 लाख","₹8 – 9 लाख","₹9 लाख से ज़्यादा"],
+ration:["अंत्योदय (AAY) कार्ड","प्राथमिकता परिवार (BPL / PHH) कार्ड","दूसरा कार्ड या कोई कार्ड नहीं","पता नहीं"],
+caste:["अनुसूचित जाति (SC)","अनुसूचित जनजाति (ST)","OBC / EBC / DNT","सामान्य","बताना नहीं चाहते"],
+flags:{tax:"मैं आयकर भरता/भरती हूँ",epf:"मैं EPF, ESIC या NPS में हूँ",dis:"मुझे 40% या ज़्यादा दिव्यांगता है",preg:"मैं गर्भवती हूँ",widow:"मैं विधवा हूँ",girl:"मेरी 10 साल से छोटी बेटी है",nopucca:"मेरे परिवार के पास पक्का घर नहीं है",nolpg:"मेरे घर में एलपीजी गैस कनेक्शन नहीं है",own:"हमारा अपना घर है",nobank:"मेरा बैंक खाता नहीं है"}},
+res:n=>`${n} योजनाएँ आपके लिए हो सकती हैं`,likely:"संभवतः पात्र",check:"जाँच लें",why:"क्यों: ",chk:"ध्यान दें: ",link:"आधिकारिक पेज",
+disc:"यह सिर्फ़ मार्गदर्शन है, आपके जवाबों और केंद्र सरकार के मुख्य नियमों पर आधारित। आवेदन से पहले आधिकारिक पेज या नज़दीकी जन सेवा केंद्र (CSC) पर पात्रता पक्की करें। आवेदन मुफ़्त है, इसलिए किसी एजेंट को पैसे न दें।",
+none:"इन जवाबों से कोई योजना नहीं मिली। कोई जवाब बदलकर देखें।",
+cats:{health:"स्वास्थ्य",farm:"किसान",home:"आवास",money:"पेंशन और बीमा",bank:"बैंकिंग",food:"अनाज",work:"रोज़गार",biz:"कारोबार कर्ज़",edu:"शिक्षा",women:"महिलाएँ और बेटियाँ",dis:"दिव्यांगता",energy:"बिजली"},
+share:"योजनाएँ जिनके लिए मैं पात्र हो सकता/सकती हूँ (हर एक का आधिकारिक पेज जाँचें):"}};
+
+// Reasons shown under "Why"
+const R={
+age70:["You are 70 or older, and every senior 70+ qualifies whatever the income","आपकी उम्र 70 या ज़्यादा है, और 70+ के सभी बुज़ुर्ग पात्र हैं, आय चाहे जो हो"],
+ration:["Your family has an AAY or priority ration card","आपके परिवार के पास अंत्योदय या प्राथमिकता राशन कार्ड है"],
+lowinc:["Your family income is low","आपके परिवार की आय कम है"],
+scst:["You are from an SC or ST family","आप SC या ST परिवार से हैं"],
+unorg:["You work in the unorganised sector","आप असंगठित क्षेत्र में काम करते हैं"],
+farmown:["You farm your own land","आप अपनी ज़मीन पर खेती करते हैं"],
+farmer:["You are a farmer","आप किसान हैं"],
+a1840:["You are between 18 and 40","आपकी उम्र 18 से 40 के बीच है"],
+a1850:["You are between 18 and 50","आपकी उम्र 18 से 50 के बीच है"],
+a1870:["You are between 18 and 70","आपकी उम्र 18 से 70 के बीच है"],
+a1659:["You are between 16 and 59","आपकी उम्र 16 से 59 के बीच है"],
+a1825:["You are between 18 and 25","आपकी उम्र 18 से 25 के बीच है"],
+a60:["You are 60 or older","आपकी उम्र 60 या ज़्यादा है"],
+notax:["You don't pay income tax","आप आयकर नहीं भरते"],
+noepf:["You're not in EPF, ESIC or NPS","आप EPF, ESIC या NPS में नहीं हैं"],
+nopucca:["Your family has no pucca house","आपके परिवार के पास पक्का घर नहीं है"],
+rural:["You live in a village","आप गाँव में रहते हैं"],
+urban:["You live in a town or city","आप कस्बे या शहर में रहते हैं"],
+inc9:["Family income is up to ₹9 lakh a year","परिवार की आय ₹9 लाख सालाना तक है"],
+inc8:["Family income is under ₹8 lakh a year","परिवार की आय ₹8 लाख सालाना से कम है"],
+inc25:["Family income is up to ₹2.5 lakh a year","परिवार की आय ₹2.5 लाख सालाना तक है"],
+woman:["You are a woman aged 18+","आप 18+ उम्र की महिला हैं"],
+nolpg:["Your home has no LPG connection","आपके घर में एलपीजी कनेक्शन नहीं है"],
+nobank:["You don't have a bank account yet","आपका अभी बैंक खाता नहीं है"],
+needbank:["You'll need a bank account first (see Jan Dhan)","पहले बैंक खाता चाहिए (जन धन देखें)"],
+vendor:["You are a street vendor","आप रेहड़ी-पटरी विक्रेता हैं"],
+artisan:["You are an artisan","आप कारीगर हैं"],
+biz:["You run or want to start a business","आप कारोबार करते हैं या शुरू करना चाहते हैं"],
+woscst:["You are a woman, or from an SC or ST family","आप महिला हैं, या SC/ST परिवार से हैं"],
+student:["You are a student","आप विद्यार्थी हैं"],
+seek:["You are looking for work or studying","आप काम की तलाश में हैं या पढ़ रहे हैं"],
+obc:["You are from an OBC, EBC or DNT family","आप OBC, EBC या DNT परिवार से हैं"],
+preg:["You are pregnant","आप गर्भवती हैं"],
+girl:["You have a daughter under 10","आपकी 10 साल से छोटी बेटी है"],
+widow:["You are a widow aged 40+","आप 40+ उम्र की विधवा हैं"],
+dis:["You have a disability of 40% or more","आपको 40% या ज़्यादा दिव्यांगता है"],
+own:["You own your house","आपका अपना घर है"],
+bpl:["Your family may count as BPL (ration card or low income)","आपका परिवार BPL में आ सकता है (राशन कार्ड या कम आय)"]};
+
+const OCC=["farmown","farmt","worker","vendor","artisan","biz","student","pvt","govt","home","seek","retired"];
+const UNORG=["farmt","worker","vendor","artisan"];
+
+// Each test returns null, or [level, reasons] with level 1 = likely, 2 = worth checking
+const S=[
+{id:"pmjay",cat:"health",url:"https://beneficiary.nha.gov.in/",
+en:["Ayushman Bharat PM-JAY","Free hospital treatment up to ₹5 lakh a year per family at listed hospitals.","Your family's name must be on the PM-JAY list (people 70+ need only Aadhaar). Check your name on the official site."],
+hi:["आयुष्मान भारत PM-JAY","सूचीबद्ध अस्पतालों में हर साल प्रति परिवार ₹5 लाख तक मुफ़्त इलाज।","परिवार का नाम PM-JAY सूची में होना चाहिए (70+ के लिए सिर्फ़ आधार काफ़ी है)। आधिकारिक साइट पर नाम जाँचें।"],
+t:p=>p.age>=70?[1,["age70"]]:p.ration<2?[2,["ration"]]:(p.area==0&&p.scst&&p.inc<=1)?[2,["scst","rural"]]:(p.inc<=1&&UNORG.includes(p.occ))?[2,["unorg","lowinc"]]:null},
+{id:"pmkisan",cat:"farm",url:"https://pmkisan.gov.in/",
+en:["PM-KISAN","₹6,000 a year, paid in three instalments straight to your bank account.","For families that own cultivable land. Income tax payers, government employees, and professionals such as doctors are left out."],
+hi:["पीएम-किसान","हर साल ₹6,000, तीन किस्तों में सीधे बैंक खाते में।","खेती लायक ज़मीन के मालिक परिवारों के लिए। आयकरदाता, सरकारी कर्मचारी और डॉक्टर जैसे पेशेवर इसमें नहीं आते।"],
+t:p=>p.occ=="farmown"&&!p.f.tax?[1,["farmown","notax"]]:null},
+{id:"pmkmy",cat:"farm",url:"https://maandhan.in/",
+en:["PM Kisan Maandhan","Pension of ₹3,000 a month from age 60. You pay ₹55 to ₹200 a month and the government pays the same.","For small farmers with up to 2 hectares of land, not in NPS, ESIC or EPFO."],
+hi:["प्रधानमंत्री किसान मानधन","60 की उम्र से ₹3,000 महीना पेंशन। आप ₹55 से ₹200 महीना देते हैं, उतना ही सरकार देती है।","2 हेक्टेयर तक ज़मीन वाले छोटे किसानों के लिए, जो NPS, ESIC या EPFO में नहीं हैं।"],
+t:p=>p.occ=="farmown"&&p.age>=18&&p.age<=40&&!p.f.tax&&!p.f.epf?[1,["farmown","a1840"]]:null},
+{id:"pmfby",cat:"farm",url:"https://mygov.in/campaigns/pmfby",
+en:["PM Fasal Bima Yojana","Crop insurance for a small premium: at most 2% for kharif, 1.5% for rabi and 5% for commercial crops.","Tenant farmers and sharecroppers can join with the papers their state asks for."],
+hi:["प्रधानमंत्री फसल बीमा योजना","कम प्रीमियम पर फसल बीमा: खरीफ़ पर अधिकतम 2%, रबी पर 1.5% और व्यावसायिक फसलों पर 5%।","बटाईदार और किराए पर खेती करने वाले किसान भी राज्य के माँगे काग़ज़ों के साथ जुड़ सकते हैं।"],
+t:p=>(p.occ=="farmown"||p.occ=="farmt")?[1,["farmer"]]:null},
+{id:"kcc",cat:"farm",url:"https://myscheme.gov.in/schemes/kcc",
+en:["Kisan Credit Card","Farm loans at about 4% a year interest when you repay on time.","Land owners, tenant farmers, oral lessees and sharecroppers can apply at a bank."],
+hi:["किसान क्रेडिट कार्ड","समय पर चुकाने पर लगभग 4% सालाना ब्याज पर खेती का कर्ज़।","ज़मीन मालिक, किराएदार, मौखिक पट्टेदार और बटाईदार बैंक में आवेदन कर सकते हैं।"],
+t:p=>(p.occ=="farmown"||p.occ=="farmt")?[1,["farmer"]]:null},
+{id:"pmayg",cat:"home",url:"https://www.myscheme.gov.in/schemes/pmay-g",
+en:["PM Awas Yojana – Gramin","₹1.2 lakh to build a pucca house (₹1.3 lakh in hilly and North-East areas).","Families are picked from government housing surveys and checked by the Gram Sabha."],
+hi:["प्रधानमंत्री आवास योजना – ग्रामीण","पक्का घर बनाने के लिए ₹1.2 लाख (पहाड़ी और पूर्वोत्तर क्षेत्रों में ₹1.3 लाख)।","परिवार सरकारी आवास सर्वे से चुने जाते हैं और ग्राम सभा जाँच करती है।"],
+t:p=>p.area==0&&p.f.nopucca&&!p.f.tax?[2,["rural","nopucca"]]:null},
+{id:"pmayu",cat:"home",url:"https://pmaymis.gov.in/PMAYMIS2_2024/",
+en:["PM Awas Yojana – Urban 2.0","Help to build, buy or rent a home, or up to ₹1.8 lakh off your home-loan interest.","For families with income up to ₹9 lakh and no pucca house anywhere in India."],
+hi:["प्रधानमंत्री आवास योजना – शहरी 2.0","घर बनाने, ख़रीदने या किराए पर लेने में मदद, या होम लोन ब्याज पर ₹1.8 लाख तक की छूट।","₹9 लाख तक आय वाले उन परिवारों के लिए जिनके पास भारत में कहीं पक्का घर नहीं है।"],
+t:p=>p.area==1&&p.f.nopucca&&p.inc<=5?[1,["urban","nopucca","inc9"]]:null},
+{id:"pmuy",cat:"women",url:"https://www.pmuy.gov.in/",
+en:["PM Ujjwala Yojana","Free LPG connection with a free first refill and a stove.","For an adult woman of a poor household (SC/ST, AAY, PMAY-Gramin and other listed groups) with no LPG connection in the family."],
+hi:["प्रधानमंत्री उज्ज्वला योजना","मुफ़्त एलपीजी कनेक्शन, पहला सिलेंडर और चूल्हा भी मुफ़्त।","गरीब परिवार (SC/ST, अंत्योदय, PMAY-ग्रामीण आदि) की वयस्क महिला के लिए, जिसके परिवार में कोई एलपीजी कनेक्शन न हो।"],
+t:p=>{if(p.g!=0||p.age<18||!p.f.nolpg)return null;
+if(p.ration<2||p.scst||(p.area==0&&p.f.nopucca))return[1,["woman","nolpg",p.ration<2?"ration":p.scst?"scst":"nopucca"]];
+return p.inc<=1?[2,["woman","nolpg","lowinc"]]:null}},
+{id:"apy",cat:"money",url:"https://myscheme.gov.in/schemes/apy",
+en:["Atal Pension Yojana","A fixed pension of ₹1,000 to ₹5,000 a month from age 60, based on what you pay in.","Join between 18 and 40 with a bank or post office savings account. Not open to anyone who has ever paid income tax."],
+hi:["अटल पेंशन योजना","60 की उम्र से ₹1,000 से ₹5,000 महीना तय पेंशन, आपके योगदान के हिसाब से।","18 से 40 की उम्र में बैंक या डाकघर बचत खाते से जुड़ें। जिसने कभी आयकर भरा हो, वह इसमें नहीं जुड़ सकता।"],
+t:p=>p.age>=18&&p.age<=40&&!p.f.tax?[1,["a1840","notax"].concat(p.f.nobank?["needbank"]:[])]:null},
+{id:"pmsym",cat:"money",url:"https://maandhan.in/",
+en:["PM Shram Yogi Maandhan","Pension of ₹3,000 a month from age 60. You pay ₹55 to ₹200 a month and the government pays the same.","For unorganised workers aged 18 to 40 whose own income is ₹15,000 a month or less, not in EPF, ESIC or NPS."],
+hi:["प्रधानमंत्री श्रम योगी मानधन","60 की उम्र से ₹3,000 महीना पेंशन। आप ₹55 से ₹200 महीना देते हैं, उतना ही सरकार देती है।","18 से 40 उम्र के असंगठित कामगारों के लिए जिनकी अपनी आय ₹15,000 महीना या कम है और जो EPF, ESIC या NPS में नहीं हैं।"],
+t:p=>{if(!(p.age>=18&&p.age<=40&&UNORG.includes(p.occ)&&!p.f.epf&&!p.f.tax))return null;return p.inc<=2?[1,["unorg","a1840","noepf"]]:p.inc==3?[2,["unorg","a1840"]]:null}},
+{id:"oap",cat:"money",url:"https://www.myscheme.gov.in/schemes/nsap-ignoaps",
+en:["Old age pension (NSAP)","Monthly pension of ₹200 from the Centre (₹500 at 80+), and most states add more.","For people 60+ from BPL families. Apply at your gram panchayat or municipal office."],
+hi:["वृद्धावस्था पेंशन (NSAP)","केंद्र से ₹200 महीना पेंशन (80+ पर ₹500), ज़्यादातर राज्य इसमें और जोड़ते हैं।","BPL परिवारों के 60+ लोगों के लिए। ग्राम पंचायत या नगर कार्यालय में आवेदन करें।"],
+t:p=>p.age>=60&&p.bpl?[2,["a60","bpl"]]:null},
+{id:"wp",cat:"women",url:"https://pib.gov.in/PressReleasePage.aspx?PRID=2187327",
+en:["Widow pension (NSAP)","Monthly pension of ₹300 from the Centre (₹500 at 80+), plus any amount your state adds.","For widows aged 40+ from BPL families. Apply at your gram panchayat or municipal office."],
+hi:["विधवा पेंशन (NSAP)","केंद्र से ₹300 महीना पेंशन (80+ पर ₹500), साथ में राज्य की ओर से जो जोड़ा जाए।","BPL परिवारों की 40+ उम्र की विधवाओं के लिए। ग्राम पंचायत या नगर कार्यालय में आवेदन करें।"],
+t:p=>p.g==0&&p.f.widow&&p.age>=40&&p.bpl?[2,["widow","bpl"]]:null},
+{id:"dp",cat:"dis",url:"https://pib.gov.in/PressReleasePage.aspx?PRID=2187327",
+en:["Disability pension (NSAP)","Monthly pension of ₹300 from the Centre (₹500 at 80+), plus any amount your state adds.","For people 18+ with severe or multiple disabilities from BPL families."],
+hi:["दिव्यांग पेंशन (NSAP)","केंद्र से ₹300 महीना पेंशन (80+ पर ₹500), साथ में राज्य की ओर से जो जोड़ा जाए।","BPL परिवारों के 18+ उम्र के गंभीर या बहु-दिव्यांगता वाले लोगों के लिए।"],
+t:p=>p.f.dis&&p.age>=18&&p.bpl?[2,["dis","bpl"]]:null},
+{id:"pmjjby",cat:"money",url:"https://financialservices.gov.in/pmjjby",
+en:["PM Jeevan Jyoti Bima","₹2 lakh life cover for ₹436 a year, taken automatically from your bank account.","Join between 18 and 50. The cover runs until age 55."],
+hi:["प्रधानमंत्री जीवन ज्योति बीमा","₹436 सालाना में ₹2 लाख का जीवन बीमा, बैंक खाते से अपने-आप कटता है।","18 से 50 की उम्र में जुड़ें। बीमा 55 की उम्र तक चलता है।"],
+t:p=>p.age>=18&&p.age<=50?[1,["a1850"].concat(p.f.nobank?["needbank"]:[])]:null},
+{id:"pmsby",cat:"money",url:"https://financialservices.gov.in/index.php/pradhan-mantri-suraksha-bima-yojana-pmsby",
+en:["PM Suraksha Bima","₹2 lakh accident cover for just ₹20 a year (₹1 lakh for partial disability).","For anyone aged 18 to 70 with a bank account."],
+hi:["प्रधानमंत्री सुरक्षा बीमा","सिर्फ़ ₹20 सालाना में ₹2 लाख का दुर्घटना बीमा (आंशिक विकलांगता पर ₹1 लाख)।","बैंक खाते वाले 18 से 70 उम्र के लोगों के लिए।"],
+t:p=>p.age>=18&&p.age<=70?[1,["a1870"].concat(p.f.nobank?["needbank"]:[])]:null},
+{id:"pmjdy",cat:"bank",url:"https://pmjdy.gov.in/scheme",
+en:["PM Jan Dhan Yojana","Free bank account with no minimum balance, a RuPay card with ₹2 lakh accident cover, and an overdraft of up to ₹10,000.","For anyone who doesn't have a bank account yet."],
+hi:["प्रधानमंत्री जन धन योजना","बिना न्यूनतम बैलेंस का मुफ़्त बैंक खाता, ₹2 लाख दुर्घटना बीमा वाला RuPay कार्ड और ₹10,000 तक ओवरड्राफ्ट।","जिनका अभी बैंक खाता नहीं है, उनके लिए।"],
+t:p=>p.f.nobank?[1,["nobank"]]:null},
+{id:"pmgkay",cat:"food",url:"https://myscheme.gov.in/schemes/pm-gkay",
+en:["PM Garib Kalyan Anna Yojana","Free foodgrains every month: 35 kg per AAY family, or 5 kg per person in priority households.","You need an NFSA ration card. If you don't have one, ask your state's food department."],
+hi:["प्रधानमंत्री गरीब कल्याण अन्न योजना","हर महीने मुफ़्त अनाज: अंत्योदय परिवार को 35 किलो, प्राथमिकता परिवार में प्रति व्यक्ति 5 किलो।","इसके लिए NFSA राशन कार्ड चाहिए। न हो तो राज्य के खाद्य विभाग से पूछें।"],
+t:p=>p.ration<2?[1,["ration"]]:p.inc==0?[2,["lowinc"]]:null},
+{id:"eshram",cat:"work",url:"https://eshram.gov.in/",
+en:["e-Shram card","Free card with a lifelong ID number that links unorganised workers to welfare schemes.","For workers aged 16 to 59 who are not in EPFO or ESIC and don't pay income tax. The card itself gives no cash."],
+hi:["ई-श्रम कार्ड","मुफ़्त कार्ड और आजीवन पहचान नंबर, जो असंगठित कामगारों को कल्याण योजनाओं से जोड़ता है।","16 से 59 उम्र के उन कामगारों के लिए जो EPFO या ESIC में नहीं हैं और आयकर नहीं भरते। कार्ड से अपने-आप कोई पैसा नहीं मिलता।"],
+t:p=>p.age>=16&&p.age<=59&&(UNORG.includes(p.occ)||p.occ=="farmown"||p.occ=="biz")&&!p.f.epf&&!p.f.tax?[1,["unorg","a1659","noepf"]]:null},
+{id:"pmv",cat:"work",url:"https://myscheme.gov.in/schemes/pmv",
+en:["PM Vishwakarma","₹15,000 toolkit grant, ₹500 a day during training, and loans of ₹1 lakh and then ₹2 lakh at 5% interest.","For 18 traditional trades such as carpenter, tailor, potter, barber, mason, cobbler and goldsmith. Families of government employees can't apply."],
+hi:["प्रधानमंत्री विश्वकर्मा","₹15,000 औज़ार अनुदान, प्रशिक्षण के दौरान ₹500 रोज़, और 5% ब्याज पर पहले ₹1 लाख फिर ₹2 लाख का कर्ज़।","बढ़ई, दर्ज़ी, कुम्हार, नाई, राजमिस्त्री, मोची, सुनार जैसे 18 पारंपरिक कामों के लिए। सरकारी कर्मचारियों के परिवार आवेदन नहीं कर सकते।"],
+t:p=>p.occ=="artisan"&&p.age>=18?[1,["artisan"]]:null},
+{id:"svanidhi",cat:"biz",url:"https://myscheme.gov.in/schemes/pm-svanidhi",
+en:["PM SVANidhi","Loans without collateral for your stall in three steps, each bigger once you repay, plus cashback on digital payments.","For street vendors in towns and cities. After repaying the second loan you can get a UPI-linked RuPay credit card."],
+hi:["प्रधानमंत्री स्वनिधि","बिना गारंटी कामकाजी कर्ज़ तीन चरणों में, हर बार चुकाने पर बड़ा, और डिजिटल भुगतान पर कैशबैक।","कस्बों और शहरों के रेहड़ी-पटरी वालों के लिए। दूसरा कर्ज़ चुकाने पर UPI से जुड़ा RuPay क्रेडिट कार्ड भी मिल सकता है।"],
+t:p=>p.occ=="vendor"?[p.area==1?1:2,["vendor"]]:null},
+{id:"mudra",cat:"biz",url:"https://myscheme.gov.in/schemes/pmmy",
+en:["PM Mudra Yojana","Business loans without collateral, from up to ₹50,000 (Shishu) to ₹20 lakh (Tarun Plus).","For small businesses outside farming, including dairy, poultry and similar work. Don't pay any agent; apply directly at a bank."],
+hi:["प्रधानमंत्री मुद्रा योजना","बिना गारंटी कारोबार कर्ज़, ₹50,000 तक (शिशु) से ₹20 लाख (तरुण प्लस) तक।","खेती से अलग छोटे कारोबार के लिए, डेयरी, मुर्गी पालन जैसे काम भी शामिल। किसी एजेंट को पैसे न दें; सीधे बैंक में आवेदन करें।"],
+t:p=>p.age<18?null:["biz","vendor","artisan"].includes(p.occ)?[1,["biz"]]:p.occ=="seek"?[2,["biz"]]:null},
+{id:"sui",cat:"biz",url:"https://myscheme.gov.in/schemes/sui",
+en:["Stand-Up India","Bank loans of ₹10 lakh to ₹1 crore to start a new business.","For women and SC/ST entrepreneurs aged 18+ starting a new enterprise."],
+hi:["स्टैंड-अप इंडिया","नया कारोबार शुरू करने के लिए ₹10 लाख से ₹1 करोड़ तक का बैंक कर्ज़।","18+ उम्र की महिलाओं और SC/ST उद्यमियों के लिए जो नया उद्यम शुरू कर रहे हैं।"],
+t:p=>p.age>=18&&(p.g==0||p.scst)&&["biz","seek","home","artisan","vendor"].includes(p.occ)?[2,["woscst","biz"]]:null},
+{id:"pmkvy",cat:"work",url:"https://nsdcindia.org/products/pradhan-mantri-kaushal-vikas-yojana",
+en:["PM Kaushal Vikas Yojana","Free skill training with a government-recognised certificate.","Pick a course and a training centre on Skill India Digital."],
+hi:["प्रधानमंत्री कौशल विकास योजना","सरकारी मान्यता वाले प्रमाणपत्र के साथ मुफ़्त कौशल प्रशिक्षण।","स्किल इंडिया डिजिटल पर कोर्स और प्रशिक्षण केंद्र चुनें।"],
+t:p=>p.age>=15&&p.age<=59&&["seek","student","worker","home"].includes(p.occ)?[2,["seek"]]:null},
+{id:"pmis",cat:"work",url:"https://www.pminternship.mca.gov.in/",
+en:["PM Internship Scheme","Paid internship at a top company, with at least ₹9,000 a month.","For ages 18 to 25 not in a full-time job; final-year students can apply with a college NOC. Family income must be under ₹8 lakh, with no one in a permanent government job."],
+hi:["प्रधानमंत्री इंटर्नशिप योजना","बड़ी कंपनी में सवेतन इंटर्नशिप, कम से कम ₹9,000 महीना।","18 से 25 उम्र के उन युवाओं के लिए जो पूर्णकालिक नौकरी में नहीं हैं; अंतिम वर्ष के छात्र कॉलेज की NOC के साथ आवेदन कर सकते हैं। परिवार की आय ₹8 लाख से कम हो और परिवार में कोई स्थायी सरकारी नौकरी में न हो।"],
+t:p=>p.age>=18&&p.age<=25&&(p.occ=="seek"||p.occ=="student")&&p.inc<=4?[2,["a1825","inc8"]]:null},
+{id:"pms",cat:"edu",url:"https://scholarships.gov.in/",
+en:["Post-matric scholarship for SC and ST students","Your fees paid plus a yearly allowance for studies after Class 10.","Family income up to ₹2.5 lakh a year. Apply on the National Scholarship Portal or your state's portal."],
+hi:["SC और ST छात्रों के लिए पोस्ट-मैट्रिक छात्रवृत्ति","10वीं के बाद की पढ़ाई के लिए फ़ीस और सालाना भत्ता।","परिवार की आय ₹2.5 लाख सालाना तक। राष्ट्रीय छात्रवृत्ति पोर्टल या राज्य के पोर्टल पर आवेदन करें।"],
+t:p=>p.occ=="student"&&p.scst&&p.inc<=1?[1,["student","scst","inc25"]]:null},
+{id:"yasasvi",cat:"edu",url:"https://myscheme.gov.in/schemes/pm-yasasvipmsobcebcdnts",
+en:["PM YASASVI scholarship (OBC, EBC, DNT)","Scholarship for studies after Class 10, paid through your state.","A family income limit applies. Check your state's scholarship portal."],
+hi:["पीएम यशस्वी छात्रवृत्ति (OBC, EBC, DNT)","10वीं के बाद की पढ़ाई के लिए छात्रवृत्ति, राज्य के ज़रिए।","परिवार की आय सीमा लागू है। अपने राज्य का छात्रवृत्ति पोर्टल देखें।"],
+t:p=>p.occ=="student"&&p.caste==2&&p.inc<=1?[2,["student","obc"]]:null},
+{id:"pmmvy",cat:"women",url:"https://www.myscheme.gov.in/schemes/pmmvy",
+en:["PM Matru Vandana Yojana","₹5,000 for the first child in two instalments, and ₹6,000 if the second child is a girl.","For pregnant women 19+ who are SC/ST, BPL, e-Shram, PM-JAY or MGNREGA card holders, or whose family income is under ₹8 lakh. Not for women in regular government jobs."],
+hi:["प्रधानमंत्री मातृ वंदना योजना","पहले बच्चे पर दो किस्तों में ₹5,000, और दूसरा बच्चा बेटी हो तो ₹6,000।","19+ उम्र की गर्भवती महिलाओं के लिए जो SC/ST, BPL, ई-श्रम, PM-JAY या मनरेगा कार्डधारक हैं, या जिनके परिवार की आय ₹8 लाख से कम है। नियमित सरकारी नौकरी वाली महिलाएँ इसमें नहीं आतीं।"],
+t:p=>p.g==0&&p.f.preg&&p.age>=19&&p.occ!="govt"&&(p.inc<=4||p.ration<2||p.scst||p.f.dis)?[1,["preg",p.inc<=4?"inc8":p.ration<2?"ration":p.scst?"scst":"dis"]]:null},
+{id:"ssy",cat:"women",url:"https://static.pib.gov.in/WriteReadData/specificdocs/documents/2024/sep/doc2024926402101.pdf",
+en:["Sukanya Samriddhi Yojana","Government savings account for your daughter: deposit ₹250 to ₹1.5 lakh a year, and it matures when she turns 21.","Open it at a post office or bank before she turns 10. Up to two daughters per family."],
+hi:["सुकन्या समृद्धि योजना","बेटी के लिए सरकारी बचत खाता: सालाना ₹250 से ₹1.5 लाख तक जमा करें, और 21 की उम्र पर पूरा होता है।","उसके 10 साल की होने से पहले डाकघर या बैंक में खोलें। एक परिवार में दो बेटियों तक।"],
+t:p=>p.f.girl?[1,["girl"]]:null},
+{id:"adip",cat:"dis",url:"https://adip.depwd.gov.in/",
+en:["ADIP aids for persons with disabilities","Free or half-price aids such as hearing aids, wheelchairs, tricycles and artificial limbs.","For people with 40%+ disability (UDID card or certificate). Full cost if income is up to ₹22,500 a month, half cost up to ₹30,000."],
+hi:["ADIP: दिव्यांगजनों के लिए सहायक उपकरण","श्रवण यंत्र, व्हीलचेयर, ट्राइसाइकिल, कृत्रिम अंग जैसे उपकरण मुफ़्त या आधी क़ीमत पर।","40%+ दिव्यांगता (UDID कार्ड या प्रमाणपत्र) वालों के लिए। ₹22,500 महीना तक आय पर पूरा खर्च, ₹30,000 तक आधा।"],
+t:p=>p.f.dis&&p.inc<=3?[p.inc<=2?1:2,["dis"]]:null},
+{id:"surya",cat:"energy",url:"https://myscheme.gov.in/schemes/pmsgmb",
+en:["PM Surya Ghar Muft Bijli","A subsidy of ₹30,000 to ₹78,000 for rooftop solar, to cut your electricity bill.","For households that own a house with a suitable roof and a valid electricity connection, and haven't had a solar subsidy before."],
+hi:["पीएम सूर्य घर मुफ़्त बिजली","छत पर सोलर के लिए ₹30,000 से ₹78,000 तक सब्सिडी, बिजली का बिल घटाने के लिए।","उन परिवारों के लिए जिनका अपना घर, सोलर लायक छत और वैध बिजली कनेक्शन है, और जिन्होंने पहले सोलर सब्सिडी नहीं ली।"],
+t:p=>p.f.own?[1,["own"]]:null}];
+
+// Turn raw answers into a profile and match every scheme
+function profile(a){const f={};(a.flags||[]).forEach(k=>f[k]=1);
+const g=a.gender;if(g!=0){delete f.preg;delete f.widow}
+const caste=a.caste,ration=a.ration==null?3:a.ration;
+return{age:+a.age,g,area:a.area,occ:OCC[a.occ],inc:a.inc,ration:ration>1?2:ration,caste,scst:caste===0||caste===1,f,bpl:ration<2||a.inc===0}}
+function match(a){const p=profile(a),out=[];S.forEach(s=>{const r=s.t(p);if(r)out.push({s,lvl:r[0],why:r[1]})});
+return out.sort((x,y)=>x.lvl-y.lvl)}
+//</data>
+if(typeof document!=="undefined"){
+const $=i=>document.getElementById(i),app=$("app");
+const FL=["tax","epf","dis","preg","widow","girl","nopucca","nolpg","own","nobank"];
+const STEPS=["age","gender","area","occ","inc","ration","caste","flags"];
+let st={lang:/^hi/i.test(navigator.language||"")?"hi":"en",i:0,a:{flags:[]},done:false};
+const L=()=>T[st.lang];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function save(){}
+function head(){const t=L();document.documentElement.lang=st.lang;["tag","h1","sub","foot"].forEach(k=>$(k).textContent=t[k]);
+$("l-hi").setAttribute("aria-pressed",st.lang=="hi");$("l-en").setAttribute("aria-pressed",st.lang=="en")}
+function render(){head();st.done?results():ask();save()}
+function ask(){const t=L(),k=STEPS[st.i],n=STEPS.length,v=st.a[k];let body="";
+if(k=="age")body=`<input id="age" type="number" inputmode="numeric" min="1" max="110" placeholder="${esc(t.ageph)}" value="${v==null?"":esc(v)}"><p class="err" id="err"></p>`;
+else if(k=="flags"){const list=FL.filter(x=>!((x=="preg"||x=="widow")&&st.a.gender!=0));
+body=`<p class="hint">${esc(t.flaghint)}</p><div class="opts">${list.map(x=>`<button type="button" class="opt" role="checkbox" data-f="${x}" aria-checked="${st.a.flags.includes(x)}"><span class="tick">${st.a.flags.includes(x)?"✓":""}</span>${esc(t.o.flags[x])}</button>`).join("")}</div>`}
+else body=`<div class="opts">${t.o[k].map((o,j)=>`<button type="button" class="opt" data-v="${j}" aria-pressed="${v===j}">${esc(o)}</button>`).join("")}</div>`;
+const last=st.i==n-1,manual=k=="age"||k=="flags";
+app.innerHTML=`<div class="bar"><i style="width:${(st.i/n)*100}%"></i></div><p class="step">${esc(t.of(st.i+1,n))}</p><h2>${esc(t.q[k])}</h2>${body}
+<div class="nav">${st.i>0?`<button type="button" class="btn ghost" id="back">${esc(t.back)}</button>`:""}${manual?`<button type="button" class="btn grow" id="next">${esc(last?t.see:t.next)}</button>`:""}</div>`;
+if(k=="age"){const inp=$("age");inp.addEventListener("input",()=>{st.a.age=inp.value;save()});inp.addEventListener("keydown",e=>{if(e.key=="Enter")go()})}
+app.querySelectorAll("[data-v]").forEach(b=>b.addEventListener("click",()=>{st.a[k]=+b.dataset.v;go()}));
+app.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{const x=b.dataset.f,fl=st.a.flags,on=fl.includes(x);if(on)fl.splice(fl.indexOf(x),1);else fl.push(x);b.setAttribute("aria-checked",!on);b.querySelector(".tick").textContent=on?"":"✓";save()}));
+$("back")?.addEventListener("click",()=>{st.i--;render()});
+$("next")?.addEventListener("click",go)}
+function go(){const k=STEPS[st.i];
+if(k=="age"){const n=parseInt($("age").value,10);if(!(n>=1&&n<=110)){$("err").textContent=L().ageerr;return}st.a.age=n}
+if(k=="gender"&&st.a.gender!=0)st.a.flags=st.a.flags.filter(x=>x!="preg"&&x!="widow");
+if(st.i<STEPS.length-1){st.i++;render()}else{st.done=true;render();window.scrollTo({top:0,behavior:"smooth"})}}
+function card(m,t){const d=m.s[st.lang],lv=m.lvl==1;
+return`<article class="s"><div class="k"><span class="pill ${lv?"a":"c"}">${esc(lv?t.likely:t.check)}</span><span class="cat">${esc(t.cats[m.s.cat])}</span></div>
+<h4>${esc(d[0])}</h4><p>${esc(d[1])}</p><p class="why"><b>${esc(t.why)}</b>${esc(m.why.map(r=>R[r][st.lang=="hi"?1:0]).join("; "))}.</p>
+<p class="chk"><b>${esc(t.chk)}</b>${esc(d[2])}</p><a href="${esc(m.s.url)}" target="_blank" rel="noopener">${esc(t.link)} ↗</a></article>`}
+let last=[];
+function results(){const t=L(),m=match(st.a);last=m;const a=m.filter(x=>x.lvl==1),c=m.filter(x=>x.lvl==2);
+app.innerHTML=`<h2>${esc(t.res(m.length))}</h2><p class="note">${esc(t.disc)}</p>
+<div class="sum"><div class="a"><b>${a.length}</b>${esc(t.likely)}</div><div class="c"><b>${c.length}</b>${esc(t.check)}</div></div>
+${m.length?"":`<p>${esc(t.none)}</p>`}
+${a.length?`<h3>${esc(t.likely)}</h3><div class="list" id="list">${a.map(x=>card(x,t)).join("")}</div>`:""}
+${c.length?`<h3>${esc(t.check)}</h3><div class="list">${c.map(x=>card(x,t)).join("")}</div>`:""}
+<div class="acts">${m.length?`<button type="button" class="btn" id="copy">${esc(t.copy)}</button>`:""}<button type="button" class="btn ghost" id="change">${esc(t.change)}</button><button type="button" class="btn ghost" id="again">${esc(t.again)}</button></div>`;
+$("change").addEventListener("click",()=>{st.done=false;st.i=0;render()});
+$("again").addEventListener("click",()=>{st.done=false;st.i=0;st.a={flags:[]};render()});
+$("copy")?.addEventListener("click",async e=>{const b=e.currentTarget,txt=t.share+"\n"+m.map(x=>`• ${x.s[st.lang][0]}: ${x.s[st.lang][1]} ${x.s.url}`).join("\n");
+try{await navigator.clipboard.writeText(txt);b.textContent=t.copied}catch(_){b.textContent=t.copyfail}})}
+$("l-hi").addEventListener("click",()=>{st.lang="hi";render()});
+$("l-en").addEventListener("click",()=>{st.lang="en";render()});
+render();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+}
+</script>
+</body>
+</html>
