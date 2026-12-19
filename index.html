@@ -429,8 +429,9 @@ $("browse").addEventListener("click",()=>{st.view="browse";render();window.scrol
 $("again").addEventListener("click",()=>{st.done=false;st.i=0;st.a={flags:[]};render()});
 $("copy")?.addEventListener("click",async e=>{const b=e.currentTarget,txt=t.share+"\n"+m.map(x=>`• ${x.s[st.lang][0]}: ${x.s[st.lang][1]}${x.s.url?" "+x.s.url:""}`).join("\n")+"\n\n"+t.wafoot+" "+SITE;
 try{await navigator.clipboard.writeText(txt);b.textContent=t.copied}catch(_){b.textContent=t.copyfail}})}
+const GPS=new Set(["day-nrlm","jjm","pmsy","sbm-g-i"]);
 const BRD=/welfare (fund )?board|kalyan (board|mandal)|welfare fund|welfare society/i;
-function bulkItem(r,stn){const u="https://www.myscheme.gov.in/schemes/"+r[0];return{s:{id:r[0],sc:"c",stn,cat:r[3],url:u,en:[r[1],r[2],T.en.bnote],hi:[r[1],r[2],T.hi.bnote]},lvl:0,why:[],lv:stn==null?"central":BRD.test(r[4]||"")?"board":"state"}}
+function bulkItem(r,stn){const u="https://www.myscheme.gov.in/schemes/"+r[0];return{s:{id:r[0],sc:stn==null&&GPS.has(r[0])?"gp":"c",stn,cat:r[3],url:u,en:[r[1],r[2],T.en.bnote],hi:[r[1],r[2],T.hi.bnote]},lvl:0,why:[],lv:stn==null?(GPS.has(r[0])?"gp":"central"):BRD.test(r[4]||"")?"board":"state"}}
 function allItems(){const base=S.map(s=>({s,lvl:0,why:[],lv:s.lv||(s.sc=="mh"?"state":s.sc=="pune"?"city":"central")})).concat(DIR.map(d=>({s:{id:d.id,sc:d.lv=="state"?"mh":d.lv=="central"?"c":d.lv,cat:d.cat,url:d.url,en:[d.en[0],d.en[1],""],hi:[d.hi[0],d.hi[1],""]},lvl:0,why:[],lv:d.lv,tags:d.m.length?d.m:null})));
 const have=new Set(base.map(x=>(x.s.url||"").split("/schemes/")[1]).filter(Boolean));const out=base.slice();
 BULK.c.forEach(r=>{if(!have.has(r[0])){have.add(r[0]);out.push(bulkItem(r,null))}});
