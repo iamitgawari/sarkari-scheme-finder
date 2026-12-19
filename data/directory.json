@@ -1,0 +1,389 @@
+[
+{
+"id": "vtvscsgit",
+"lv": "state",
+"st": "MH",
+"cat": "edu",
+"m": [
+"obc",
+"student"
+],
+"url": "https://www.myscheme.gov.in/schemes/vtvscsgit",
+"en": [
+"Vocational Training for VJNT and SBC Candidates in Government ITIs",
+"Help with vocational training at government ITIs for VJNT and SBC youth, to start self-employment."
+],
+"hi": [
+"Vocational Training for VJNT and SBC Candidates in Government ITIs",
+"सरकारी ITI में VJNT और SBC युवाओं के व्यावसायिक प्रशिक्षण में मदद, ताकि वे स्वरोज़गार शुरू कर सकें।"
+]
+},
+{
+"id": "mabcstss",
+"lv": "state",
+"st": "MH",
+"cat": "edu",
+"m": [
+"obc",
+"student"
+],
+"url": "https://www.myscheme.gov.in/schemes/mabcstss",
+"en": [
+"Maintenance Allowance for Backward Class Students in Sainik Schools",
+"Maintenance allowance for backward class students training in Sainik Schools."
+],
+"hi": [
+"Maintenance Allowance for Backward Class Students in Sainik Schools",
+"सैनिक स्कूलों में पढ़ रहे पिछड़े वर्ग के छात्रों के लिए निर्वाह भत्ता।"
+]
+},
+{
+"id": "spmsd",
+"lv": "state",
+"st": "MH",
+"cat": "edu",
+"m": [
+"dis",
+"student"
+],
+"url": "https://www.myscheme.gov.in/schemes/spmsd",
+"en": [
+"State Post-matric Scholarship for Disabled",
+"Scholarship for students with disabilities in higher education after Class 10."
+],
+"hi": [
+"State Post-matric Scholarship for Disabled",
+"10वीं के बाद उच्च शिक्षा में पढ़ रहे दिव्यांग छात्रों के लिए छात्रवृत्ति।"
+]
+},
+{
+"id": "ma-maha",
+"lv": "state",
+"st": "MH",
+"cat": "edu",
+"m": [
+"dis",
+"student"
+],
+"url": "https://www.myscheme.gov.in/schemes/ma-maha",
+"en": [
+"Merit Awards for Students with Disabilities",
+"Awards for the top three students with disabilities in SSC and HSC in each divisional board."
+],
+"hi": [
+"Merit Awards for Students with Disabilities",
+"हर विभागीय बोर्ड में SSC और HSC में पहले तीन स्थान पाने वाले दिव्यांग छात्रों को पुरस्कार।"
+]
+},
+{
+"id": "hiip",
+"lv": "state",
+"st": "MH",
+"cat": "dis",
+"m": [],
+"url": "https://www.myscheme.gov.in/schemes/hiip",
+"en": [
+"Homes for Intellectually Impaired Persons",
+"Shelter homes for children with intellectual disabilities who need care, admitted through Child Welfare Committees."
+],
+"hi": [
+"Homes for Intellectually Impaired Persons",
+"देखभाल की ज़रूरत वाले बौद्धिक दिव्यांग बच्चों के लिए आश्रय गृह, बाल कल्याण समिति के ज़रिए प्रवेश।"
+]
+},
+{
+"id": "lgss",
+"lv": "state",
+"st": "MH",
+"cat": "biz",
+"m": [
+"sc",
+"biz"
+],
+"url": "https://www.myscheme.gov.in/schemes/lgss",
+"en": [
+"LIDCOM Gattai Stall Scheme",
+"Free tin stall (100% subsidy) for roadside cobblers from the Charmakar (SC) community."
+],
+"hi": [
+"LIDCOM Gattai Stall Scheme",
+"चर्मकार (SC) समाज के सड़क किनारे काम करने वाले मोचियों के लिए मुफ़्त टिन स्टॉल (100% सब्सिडी)।"
+]
+},
+{
+"id": "tssad",
+"lv": "state",
+"st": "MH",
+"cat": "dis",
+"m": [],
+"url": "https://www.myscheme.gov.in/schemes/tssad",
+"en": [
+"State Award for Disabled",
+"Yearly state awards for the best employees, employers and placement agencies working with persons with disabilities."
+],
+"hi": [
+"State Award for Disabled",
+"दिव्यांगजनों के लिए अच्छा काम करने वाले कर्मचारियों, नियोक्ताओं और प्लेसमेंट एजेंसियों को सालाना राज्य पुरस्कार।"
+]
+},
+{
+"id": "igoapsm",
+"lv": "state",
+"st": "MH",
+"cat": "money",
+"m": [
+"senior",
+"bpl"
+],
+"url": "https://www.myscheme.gov.in/schemes/igoapsm",
+"en": [
+"Indira Gandhi National Old Age Pension (Maharashtra)",
+"Monthly pension for people 65 and above from BPL families."
+],
+"hi": [
+"Indira Gandhi National Old Age Pension (Maharashtra)",
+"BPL परिवारों के 65+ उम्र के लोगों के लिए मासिक पेंशन।"
+]
+},
+{
+"id": "mkym",
+"lv": "state",
+"st": "MH",
+"cat": "biz",
+"m": [
+"sc",
+"women",
+"biz"
+],
+"url": "https://www.myscheme.gov.in/schemes/mkym",
+"en": [
+"Mahila Kisan Yojana (Maharashtra)",
+"Loan subsidy for women of the Charmakar community for footwear and leather work."
+],
+"hi": [
+"Mahila Kisan Yojana (Maharashtra)",
+"चर्मकार समाज की महिलाओं को जूते-चप्पल और चमड़े के काम के लिए कर्ज़ पर सब्सिडी।"
+]
+},
+{
+"id": "msym",
+"lv": "state",
+"st": "MH",
+"cat": "biz",
+"m": [
+"sc",
+"women"
+],
+"url": "https://www.myscheme.gov.in/schemes/msym",
+"en": [
+"Mahila Samridhi Yojana (Maharashtra)",
+"Loans of ₹25,000 to ₹50,000 at 4% interest for economically weaker women of the Charmakar community."
+],
+"hi": [
+"Mahila Samridhi Yojana (Maharashtra)",
+"चर्मकार समाज की आर्थिक रूप से कमज़ोर महिलाओं को 4% ब्याज पर ₹25,000 से ₹50,000 तक कर्ज़।"
+]
+},
+{
+"id": "ignwpsm",
+"lv": "state",
+"st": "MH",
+"cat": "women",
+"m": [
+"widow",
+"bpl"
+],
+"url": "https://www.myscheme.gov.in/schemes/ignwpsm",
+"en": [
+"Indira Gandhi National Widow Pension (Maharashtra)",
+"₹1,500 a month for widows aged 40 to 79 from BPL families."
+],
+"hi": [
+"Indira Gandhi National Widow Pension (Maharashtra)",
+"BPL परिवारों की 40 से 79 उम्र की विधवाओं को हर महीने ₹1,500।"
+]
+},
+{
+"id": "pmavssspc",
+"lv": "state",
+"st": "MH",
+"cat": "edu",
+"m": [
+"obc",
+"student"
+],
+"url": "https://www.myscheme.gov.in/schemes/pmavssspc",
+"en": [
+"Maintenance Allowance for VJNT and SBC Students in Professional Courses",
+"Maintenance allowance for VJNT and SBC students in professional courses living in college hostels."
+],
+"hi": [
+"Maintenance Allowance for VJNT and SBC Students in Professional Courses",
+"कॉलेज हॉस्टल में रहकर व्यावसायिक कोर्स कर रहे VJNT और SBC छात्रों के लिए निर्वाह भत्ता।"
+]
+},
+{
+"id": "faaadp",
+"lv": "state",
+"st": "MH",
+"cat": "dis",
+"m": [
+"dis"
+],
+"url": "https://www.myscheme.gov.in/schemes/faaadp",
+"en": [
+"Financial Assistance for Aids and Appliances for Disabled Persons",
+"Help to buy aids and appliances suited to the person's age and type of disability."
+],
+"hi": [
+"Financial Assistance for Aids and Appliances for Disabled Persons",
+"उम्र और दिव्यांगता के प्रकार के हिसाब से सहायक उपकरण ख़रीदने में मदद।"
+]
+},
+{
+"id": "sevtgi",
+"lv": "state",
+"st": "MH",
+"cat": "edu",
+"m": [
+"dis",
+"student"
+],
+"url": "https://www.myscheme.gov.in/schemes/sevtgi",
+"en": [
+"Special Education and Vocational Training through Government Institutions",
+"Special schooling for children with disabilities aged 6 to 18, and vocational training after 18."
+],
+"hi": [
+"Special Education and Vocational Training through Government Institutions",
+"6 से 18 साल के दिव्यांग बच्चों के लिए विशेष स्कूल, और 18 के बाद व्यावसायिक प्रशिक्षण।"
+]
+},
+{
+"id": "fadse",
+"lv": "state",
+"st": "MH",
+"cat": "biz",
+"m": [
+"dis",
+"biz"
+],
+"url": "https://www.myscheme.gov.in/schemes/fadse",
+"en": [
+"Financial Assistance to Disabled for Self-Employment",
+"Money to help unemployed persons with disabilities start a small business or farm project."
+],
+"hi": [
+"Financial Assistance to Disabled for Self-Employment",
+"बेरोज़गार दिव्यांगजनों को छोटा कारोबार या खेती से जुड़ा काम शुरू करने के लिए आर्थिक मदद।"
+]
+},
+{
+"id": "ycmvyfvjnts",
+"lv": "state",
+"st": "MH",
+"cat": "home",
+"m": [
+"obc"
+],
+"url": "https://www.myscheme.gov.in/schemes/ycmvyfvjnts",
+"en": [
+"Yashwantrao Chavan Mukta Vasahat Yojana for VJNTs",
+"A plot of land of about 5 gunthas for VJNT families, to build a home."
+],
+"hi": [
+"Yashwantrao Chavan Mukta Vasahat Yojana for VJNTs",
+"VJNT परिवारों को घर बनाने के लिए लगभग 5 गुंठा ज़मीन का प्लॉट।"
+]
+},
+{
+"id": "cmsais",
+"lv": "state",
+"st": "MH",
+"cat": "farm",
+"m": [
+"farmer"
+],
+"url": "https://www.myscheme.gov.in/schemes/chief-minister-sustainable-agriculture-irrigation-scheme",
+"en": [
+"Magel Tyala Shettale (CM Sustainable Agriculture Irrigation Scheme)",
+"Subsidy of ₹14,433 to ₹75,000 to dig a farm pond, applied for on MahaDBT."
+],
+"hi": [
+"Magel Tyala Shettale (CM Sustainable Agriculture Irrigation Scheme)",
+"खेत तालाब खोदने के लिए ₹14,433 से ₹75,000 तक सब्सिडी, MahaDBT पर आवेदन।"
+]
+},
+{
+"id": "eacs1t7a8t10",
+"lv": "board",
+"st": "MH",
+"cat": "edu",
+"m": [
+"worker"
+],
+"url": "https://www.myscheme.gov.in/schemes/eacs1t7a8t10",
+"en": [
+"Construction Workers' Board: School Help for Children (Class 1 to 10)",
+"₹2,500 a year for Class 1 to 7 and ₹5,000 for Class 8 to 10, for children of registered construction workers."
+],
+"hi": [
+"Construction Workers' Board: School Help for Children (Class 1 to 10)",
+"पंजीकृत निर्माण कामगारों के बच्चों को कक्षा 1 से 7 के लिए ₹2,500 और 8 से 10 के लिए ₹5,000 सालाना।"
+]
+},
+{
+"id": "eagrdc",
+"lv": "board",
+"st": "MH",
+"cat": "edu",
+"m": [
+"worker"
+],
+"url": "https://www.myscheme.gov.in/schemes/eagrdc",
+"en": [
+"Construction Workers' Board: Diploma Course Help for Children",
+"₹20,000 a year for diploma and ₹25,000 for postgraduate diploma courses, for children of registered construction workers."
+],
+"hi": [
+"Construction Workers' Board: Diploma Course Help for Children",
+"पंजीकृत निर्माण कामगारों के बच्चों को डिप्लोमा के लिए ₹20,000 और पोस्ट-ग्रेजुएट डिप्लोमा के लिए ₹25,000 सालाना।"
+]
+},
+{
+"id": "fa",
+"lv": "board",
+"st": "MH",
+"cat": "work",
+"m": [
+"worker"
+],
+"url": "https://www.myscheme.gov.in/schemes/fa",
+"en": [
+"Construction Workers' Board: Funeral Assistance",
+"₹10,000 to the nominee of a registered construction worker who has died."
+],
+"hi": [
+"Construction Workers' Board: Funeral Assistance",
+"पंजीकृत निर्माण कामगार की मृत्यु पर नामित व्यक्ति को ₹10,000।"
+]
+},
+{
+"id": "sbmg",
+"lv": "gp",
+"st": "",
+"cat": "home",
+"m": [
+"rural"
+],
+"url": "https://www.myscheme.gov.in/schemes/sbm-g-ii",
+"en": [
+"Swachh Bharat Mission (Gramin): toilet incentive",
+"₹12,000 to build a household toilet, for rural BPL, SC/ST, disabled, landless, small farmer and women-headed families without one."
+],
+"hi": [
+"Swachh Bharat Mission (Gramin): toilet incentive",
+"गाँव के BPL, SC/ST, दिव्यांग, भूमिहीन, छोटे किसान और महिला मुखिया वाले उन परिवारों को शौचालय बनाने के लिए ₹12,000 जिनके घर में शौचालय नहीं है।"
+]
+}
+]
