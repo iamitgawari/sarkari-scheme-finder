@@ -100,7 +100,7 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 40px;color:var(--soft);font-
 //<data>
 const T={
 en:{tag:"Independent helper · not a government website",h1:"Which government schemes fit you?",sub:"Answer a few quick questions. Nothing you enter leaves your phone.",
-foot:"Checks you against 42 schemes in detail. Browse all schemes lists every other scheme added so far from myScheme, the government's official scheme portal, across central, state, Pune city, welfare board and gram panchayat levels. Rules checked in December 2026; Pune (PMC) details come from news reports because PMC's site could not be reached.",
+foot:"Checks you against 45 schemes in detail. Browse all schemes lists every other scheme added so far from myScheme, the government's official scheme portal, across central, state, Pune city, welfare board and gram panchayat levels. Rules checked in December 2026; Pune (PMC) details come from news reports because PMC's site could not be reached.",
 of:(a,b)=>`Question ${a} of ${b}`,next:"Next",back:"Back",see:"See my schemes",again:"Start again",change:"Change answers",copy:"Copy list",copied:"Copied",copyfail:"Couldn't copy here",
 ageph:"Age in years",ageerr:"Enter an age between 1 and 110",
 q:{age:"How old are you?",gender:"You are a…",state:"Which state do you live in?",city:"Which city or area?",area:"Where do you live?",occ:"What is your main work?",inc:"Your family's total income in a year?",ration:"Which ration card does your family have?",caste:"Your social category",flags:"Tick everything that is true"},
@@ -117,7 +117,7 @@ none:"No scheme matched these answers. Try changing an answer.",
 cats:{health:"Health",farm:"Farmers",home:"Housing",money:"Pension & insurance",bank:"Banking",food:"Food",work:"Work",biz:"Business loans",edu:"Education",women:"Women & girls",dis:"Disability",energy:"Electricity",travel:"Travel",arts:"Arts, culture & sports",sci:"Science & research",other:"Other"},
 share:"Schemes I may qualify for (check each official page):",wa:"Share on WhatsApp",washead:"Government schemes that may fit me:",wafoot:"Find the schemes that fit you:",sc:{mh:"Maharashtra",pune:"Pune city (PMC)",c:"Central",gp:"Gram panchayat",board:"Welfare board"},stpick:"Pick your state or UT",browse:"Browse all schemes",back2:"Back to questions",q2:"Search by name or word",allv:"All levels",allc:"All categories",shown:n=>`${n} schemes`,more:"See more schemes",mysst:s=>`All ${s} schemes on myScheme (official list)`,myscen:"All central schemes on myScheme (official list)",gptip:"Gram panchayat: many rural schemes are applied for through your panchayat. Ask your Gram Sevak or panchayat office which ones are open now.",fits:"Fits: ",apply:"Apply: ",soon:"For your state, the checks below cover central schemes. Use the official myScheme link under See more schemes for your state's own schemes.",nocity:"City schemes are only available for Pune (PMC) for now.",bnote:"Check who can apply on the official page.",smore:"Show more",allst:"All states and UTs",bload:"Loading more schemes…",cnt:(n,c)=>`${n} schemes listed, ${c} checked in detail`},
 hi:{tag:"स्वतंत्र सहायक · सरकारी वेबसाइट नहीं",h1:"आपके लिए कौन-सी सरकारी योजनाएँ हैं?",sub:"कुछ छोटे सवालों के जवाब दें। आपकी कोई जानकारी फ़ोन से बाहर नहीं जाती।",
-foot:"42 योजनाओं पर आपकी पात्रता की पूरी जाँच करता है। 'सभी योजनाएँ देखें' में सरकार के आधिकारिक पोर्टल myScheme से अब तक जोड़ी गई बाकी सभी योजनाएँ हैं: केंद्र, राज्य, पुणे शहर, कल्याण बोर्ड और ग्राम पंचायत स्तर की। नियम दिसंबर 2026 में जाँचे गए; PMC की साइट नहीं खुल सकी, इसलिए पुणे (PMC) की जानकारी समाचारों से ली गई है।",
+foot:"45 योजनाओं पर आपकी पात्रता की पूरी जाँच करता है। 'सभी योजनाएँ देखें' में सरकार के आधिकारिक पोर्टल myScheme से अब तक जोड़ी गई बाकी सभी योजनाएँ हैं: केंद्र, राज्य, पुणे शहर, कल्याण बोर्ड और ग्राम पंचायत स्तर की। नियम दिसंबर 2026 में जाँचे गए; PMC की साइट नहीं खुल सकी, इसलिए पुणे (PMC) की जानकारी समाचारों से ली गई है।",
 of:(a,b)=>`सवाल ${a} / ${b}`,next:"आगे",back:"पीछे",see:"मेरी योजनाएँ देखें",again:"फिर से शुरू करें",change:"जवाब बदलें",copy:"सूची कॉपी करें",copied:"कॉपी हो गई",copyfail:"यहाँ कॉपी नहीं हो सका",
 ageph:"उम्र (साल में)",ageerr:"1 से 110 के बीच उम्र लिखें",
 q:{age:"आपकी उम्र कितनी है?",gender:"आप हैं…",state:"आप किस राज्य में रहते हैं?",city:"कौन-सा शहर या इलाक़ा?",area:"आप कहाँ रहते हैं?",occ:"आपका मुख्य काम क्या है?",inc:"आपके परिवार की कुल सालाना आय?",ration:"आपके परिवार के पास कौन-सा राशन कार्ड है?",caste:"आपकी सामाजिक श्रेणी",flags:"जो भी सच हो, उन पर टिक करें"},
@@ -174,6 +174,11 @@ widow:["You are a widow aged 40+","आप 40+ उम्र की विधव�
 dis:["You have a disability of 40% or more","आपको 40% या ज़्यादा दिव्यांगता है"],
 own:["You own your house","आपका अपना घर है"],
 bpl:["Your family may count as BPL (ration card or low income)","आपका परिवार BPL में आ सकता है (राशन कार्ड या कम आय)"],
+mpres:["You live in Madhya Pradesh","आप मध्य प्रदेश में रहते हैं"],
+kares:["You live in Karnataka","आप कर्नाटक में रहते हैं"],
+cgres:["You live in Chhattisgarh","आप छत्तीसगढ़ में रहते हैं"],
+w2159:["You are a woman aged 21 to 59","आप 21 से 59 उम्र की महिला हैं"],
+w21:["You are a woman aged 21 or older","आप 21 या ज़्यादा उम्र की महिला हैं"],
 mhres:["You live in Maharashtra","आप महाराष्ट्र में रहते हैं"],
 w2165:["You are a woman aged 21 to 65","आप 21 से 65 उम्र की महिला हैं"],
 inc1:["Family income is up to ₹1 lakh a year","परिवार की आय ₹1 लाख सालाना तक है"],
@@ -317,6 +322,18 @@ t:p=>p.f.own?[1,["own"]]:null},
 en:["MGNREGA (rural job guarantee)","At least 100 days of paid work a year for every rural household, and an allowance if work isn't given within 15 days.","For adults in rural households willing to do unskilled manual work. Get a job card at your gram panchayat."],
 hi:["मनरेगा (ग्रामीण रोज़गार गारंटी)","हर ग्रामीण परिवार को साल में कम से कम 100 दिन का मज़दूरी वाला काम, और 15 दिन में काम न मिले तो भत्ता।","ग्रामीण परिवारों के उन वयस्कों के लिए जो अकुशल शारीरिक काम करना चाहते हैं। ग्राम पंचायत से जॉब कार्ड बनवाएँ।"],
 t:p=>p.area==0&&p.age>=18&&p.occ!="govt"?[1,["mgn"]]:null},
+{id:"ladlibehna",stname:"Madhya Pradesh",lv:"state",cat:"women",url:"https://www.myscheme.gov.in/schemes/cmlby",
+en:["Chief Minister Ladli Behna Yojana","₹1,500 a month paid into the woman's own Aadhaar-linked bank account.","For married women in Madhya Pradesh aged 21 to 59, including widows, divorced and abandoned women, with family income up to ₹2.5 lakh. Families with an income tax payer, or anyone in a government job or on a government pension, are left out."],
+hi:["मुख्यमंत्री लाड़ली बहना योजना","महिला के अपने आधार से जुड़े बैंक खाते में हर महीने ₹1,500।","मध्य प्रदेश की 21 से 59 उम्र की विवाहित महिलाओं के लिए, विधवा, तलाकशुदा और परित्यक्ता महिलाएँ भी, जिनके परिवार की आय ₹2.5 लाख तक है। जिन परिवारों में कोई आयकरदाता है, या कोई सरकारी नौकरी या सरकारी पेंशन में है, वे इसमें नहीं आते।"],
+t:p=>p.sn=="Madhya Pradesh"&&p.g==0&&p.age>=21&&p.age<=59&&p.inc<=1&&!p.f.tax&&p.occ!="govt"?[p.f.widow?1:2,["mpres","w2159","inc25"]]:null},
+{id:"grihalakshmi",stname:"Karnataka",lv:"state",cat:"women",url:"https://www.myscheme.gov.in/schemes/gls",
+en:["Griha Lakshmi Scheme","₹2,000 a month for the woman who heads the family.","For women in Karnataka listed as head of the family on a BPL or APL ration card. Women who pay income tax or GST are left out."],
+hi:["गृह लक्ष्मी योजना","परिवार की मुखिया महिला को हर महीने ₹2,000।","कर्नाटक की उन महिलाओं के लिए जिनका नाम BPL या APL राशन कार्ड पर परिवार की मुखिया के रूप में है। आयकर या GST भरने वाली महिलाएँ इसमें नहीं आतीं।"],
+t:p=>p.sn=="Karnataka"&&p.g==0&&p.age>=18&&!p.f.tax?[2,["kares","woman"]]:null},
+{id:"mahtarivandan",stname:"Chhattisgarh",lv:"state",cat:"women",url:"https://www.myscheme.gov.in/schemes/mvy",
+en:["Mahtari Vandan Yojana","₹1,000 a month paid into the woman's Aadhaar-linked bank account.","For married women in Chhattisgarh aged 21 or older, including widows, divorced and abandoned women. Families with an income tax payer or anyone in a government job are left out."],
+hi:["महतारी वंदन योजना","महिला के आधार से जुड़े बैंक खाते में हर महीने ₹1,000।","छत्तीसगढ़ की 21 या ज़्यादा उम्र की विवाहित महिलाओं के लिए, विधवा, तलाकशुदा और परित्यक्ता महिलाएँ भी। जिन परिवारों में कोई आयकरदाता या सरकारी नौकरी वाला है, वे इसमें नहीं आते।"],
+t:p=>p.sn=="Chhattisgarh"&&p.g==0&&p.age>=21&&!p.f.tax&&p.occ!="govt"?[p.f.widow?1:2,["cgres","w21"]]:null},
 {id:"mlb",sc:"mh",cat:"women",url:"https://myscheme.gov.in/schemes/mmlby",
 en:["Mukhyamantri Majhi Ladki Bahin Yojana","₹1,500 a month paid into the woman's Aadhaar-linked bank account.","For women aged 21 to 65 living in Maharashtra, with family income up to ₹2.5 lakh. Families with an income tax payer, a government employee or a four-wheeler (tractors don't count) are left out."],
 hi:["मुख्यमंत्री माझी लाडकी बहीण योजना","महिला के आधार से जुड़े बैंक खाते में हर महीने ₹1,500।","महाराष्ट्र में रहने वाली 21 से 65 उम्र की महिलाओं के लिए, जिनके परिवार की आय ₹2.5 लाख तक है। जिन परिवारों में कोई आयकरदाता, सरकारी कर्मचारी या चार पहिया वाहन (ट्रैक्टर छोड़कर) है, वे इसमें नहीं आते।"],
@@ -367,11 +384,12 @@ function profile(a){const f={};(a.flags||[]).forEach(k=>f[k]=1);
 const g=a.gender;if(g!=0){delete f.preg;delete f.widow}
 const caste=a.caste,ration=a.ration==null?3:a.ration;
 const mh=a.state===MHI,pune=mh&&a.area===1&&a.city===0;
-return{mh,pune,age:+a.age,g,area:a.area,occ:OCC[a.occ],inc:a.inc,ration:ration>1?2:ration,caste,scst:caste===0||caste===1,f,bpl:ration<2||a.inc===0}}
+return{mh,pune,sn:a.state!=null&&STATES[a.state]?STATES[a.state][0]:"",age:+a.age,g,area:a.area,occ:OCC[a.occ],inc:a.inc,ration:ration>1?2:ration,caste,scst:caste===0||caste===1,f,bpl:ration<2||a.inc===0}}
 function match(a){const p=profile(a),out=[];S.forEach(s=>{const r=s.t(p);if(r)out.push({s,lvl:r[0],why:r[1]})});
-const O={pune:0,gp:1,mh:2,board:3,c:4};return out.sort((x,y)=>x.lvl-y.lvl||O[x.s.sc||"c"]-O[y.s.sc||"c"])}
+const O={pune:0,gp:1,mh:2,board:3,c:4};return out.sort((x,y)=>x.lvl-y.lvl||O[x.s.stn!=null?"mh":x.s.sc||"c"]-O[y.s.stn!=null?"mh":y.s.sc||"c"])}
 const STATES=[["Andaman and Nicobar Islands", "अंडमान और निकोबार द्वीपसमूह"], ["Andhra Pradesh", "आंध्र प्रदेश"], ["Arunachal Pradesh", "अरुणाचल प्रदेश"], ["Assam", "असम"], ["Bihar", "बिहार"], ["Chandigarh", "चंडीगढ़"], ["Chhattisgarh", "छत्तीसगढ़"], ["Dadra and Nagar Haveli and Daman and Diu", "दादरा और नगर हवेली और दमन और दीव"], ["Delhi", "दिल्ली"], ["Goa", "गोवा"], ["Gujarat", "गुजरात"], ["Haryana", "हरियाणा"], ["Himachal Pradesh", "हिमाचल प्रदेश"], ["Jammu and Kashmir", "जम्मू और कश्मीर"], ["Jharkhand", "झारखंड"], ["Karnataka", "कर्नाटक"], ["Kerala", "केरल"], ["Ladakh", "लद्दाख"], ["Lakshadweep", "लक्षद्वीप"], ["Madhya Pradesh", "मध्य प्रदेश"], ["Maharashtra", "महाराष्ट्र"], ["Manipur", "मणिपुर"], ["Meghalaya", "मेघालय"], ["Mizoram", "मिज़ोरम"], ["Nagaland", "नागालैंड"], ["Odisha", "ओडिशा"], ["Puducherry", "पुडुचेरी"], ["Punjab", "पंजाब"], ["Rajasthan", "राजस्थान"], ["Sikkim", "सिक्किम"], ["Tamil Nadu", "तमिलनाडु"], ["Telangana", "तेलंगाना"], ["Tripura", "त्रिपुरा"], ["Uttar Pradesh", "उत्तर प्रदेश"], ["Uttarakhand", "उत्तराखंड"], ["West Bengal", "पश्चिम बंगाल"]];
 const MHI=STATES.findIndex(s=>s[0]=="Maharashtra");
+S.forEach(s=>{if(s.stname)s.stn=STATES.findIndex(x=>x[0]==s.stname)});
 // directory entries (loaded from data/directory.json) matched by simple audience tags
 let DIR=[],BULK={c:[],st:{}},BIDX={};
 const stKey=i=>"st-"+STATES[i][0].toLowerCase().replace(/[^a-z0-9]+/g,"-");
