@@ -411,7 +411,7 @@ if(k=="state"){const v=$("stsel").value;if(v===""){$("err").textContent=L().stpi
 if(k=="gender"&&st.a.gender!=0)st.a.flags=st.a.flags.filter(x=>x!="preg"&&x!="widow");
 if(st.i<steps().length-1){st.i++;render();if(app.getBoundingClientRect().top<0)app.scrollIntoView({block:"start"})}else{st.done=true;render();window.scrollTo({top:0,behavior:"smooth"})}}
 function card(m,t){const d=m.s[st.lang],lv=m.lvl==1;
-return`<article class="s"><div class="k">${m.lvl?`<span class="pill ${lv?"a":"c"}">${esc(lv?t.likely:t.check)}</span>`:""}<span class="cat">${esc(m.s.stn!=null?STATES[m.s.stn][st.lang=="hi"?1:0]:t.sc[m.s.sc||"c"])} · ${esc(t.cats[m.s.cat]||t.cats.other)}</span></div>
+return`<article class="s"><div class="k">${m.lvl?`<span class="pill ${lv?"a":"c"}">${esc(lv?t.likely:t.check)}</span>`:""}<span class="cat">${esc(m.s.stn!=null?STATES[m.s.stn][st.lang=="hi"?1:0]+(m.lv=="board"?" · "+t.sc.board:""):t.sc[m.s.sc||"c"])} · ${esc(t.cats[m.s.cat]||t.cats.other)}</span></div>
 <h4>${esc(d[0])}</h4><p>${esc(d[1])}</p>${m.tags?`<p class="why"><b>${esc(t.fits)}</b>${esc(m.tags.map(k=>TAG[k][st.lang=="hi"?1:0]).join(", "))}</p>`:m.why.length?`<p class="why"><b>${esc(t.why)}</b>${esc(m.why.map(r=>R[r][st.lang=="hi"?1:0]).join("; "))}${st.lang=="hi"?"।":"."}</p>`:""}
 ${d[2]?`<p class="chk"><b>${esc(t.chk)}</b>${esc(d[2])}</p>`:""}${d[3]?`<p class="chk"><b>${esc(t.apply)}</b>${esc(d[3])}</p>`:""}${m.s.url?`<a href="${esc(m.s.url)}" target="_blank" rel="noopener">${esc(t.link)} ↗</a>`:""}</article>`}
 let last=[];
@@ -429,7 +429,8 @@ $("browse").addEventListener("click",()=>{st.view="browse";render();window.scrol
 $("again").addEventListener("click",()=>{st.done=false;st.i=0;st.a={flags:[]};render()});
 $("copy")?.addEventListener("click",async e=>{const b=e.currentTarget,txt=t.share+"\n"+m.map(x=>`• ${x.s[st.lang][0]}: ${x.s[st.lang][1]}${x.s.url?" "+x.s.url:""}`).join("\n")+"\n\n"+t.wafoot+" "+SITE;
 try{await navigator.clipboard.writeText(txt);b.textContent=t.copied}catch(_){b.textContent=t.copyfail}})}
-function bulkItem(r,stn){const u="https://www.myscheme.gov.in/schemes/"+r[0];return{s:{id:r[0],sc:"c",stn,cat:r[3],url:u,en:[r[1],r[2],T.en.bnote],hi:[r[1],r[2],T.hi.bnote]},lvl:0,why:[],lv:stn==null?"central":"state"}}
+const BRD=/welfare (fund )?board|kalyan (board|mandal)|welfare fund|welfare society/i;
+function bulkItem(r,stn){const u="https://www.myscheme.gov.in/schemes/"+r[0];return{s:{id:r[0],sc:"c",stn,cat:r[3],url:u,en:[r[1],r[2],T.en.bnote],hi:[r[1],r[2],T.hi.bnote]},lvl:0,why:[],lv:stn==null?"central":BRD.test(r[4]||"")?"board":"state"}}
 function allItems(){const base=S.map(s=>({s,lvl:0,why:[],lv:s.lv||(s.sc=="mh"?"state":s.sc=="pune"?"city":"central")})).concat(DIR.map(d=>({s:{id:d.id,sc:d.lv=="state"?"mh":d.lv=="central"?"c":d.lv,cat:d.cat,url:d.url,en:[d.en[0],d.en[1],""],hi:[d.hi[0],d.hi[1],""]},lvl:0,why:[],lv:d.lv,tags:d.m.length?d.m:null})));
 const have=new Set(base.map(x=>(x.s.url||"").split("/schemes/")[1]).filter(Boolean));const out=base.slice();
 BULK.c.forEach(r=>{if(!have.has(r[0])){have.add(r[0]);out.push(bulkItem(r,null))}});
