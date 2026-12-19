@@ -52,6 +52,7 @@ input[type=number]:focus{border-color:var(--go);outline:none}
 .btn{min-height:50px;padding:0 22px;border-radius:12px;border:2px solid var(--go);background:var(--go);color:var(--goink);font:700 17px Mukta,sans-serif;cursor:pointer}
 .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
 .btn.grow{flex:1}
+.btn.wa{background:#1f8f4e;border-color:#1f8f4e;color:#fff;text-decoration:none;display:inline-flex;align-items:center}
 button:focus-visible,a:focus-visible{outline:3px solid var(--link);outline-offset:2px}
 .note{background:var(--chklt);border-radius:14px;padding:12px 14px;font-size:15px;margin:0 0 16px}
 .sum{display:flex;gap:10px;margin:4px 0 18px;flex-wrap:wrap}
@@ -93,13 +94,13 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 40px;color:var(--soft);font-
 <script>
 //<data>
 const T={
-en:{tag:"Independent helper · not a government website",h1:"Which government schemes fit you?",sub:"Answer 8 quick questions. Nothing you enter leaves your phone.",
-foot:"Covers 30 central government schemes. Rules checked on official government sites in December 2026. State schemes are not included yet.",
+en:{tag:"Independent helper · not a government website",h1:"Which government schemes fit you?",sub:"Answer a few quick questions. Nothing you enter leaves your phone.",
+foot:"Covers 30 central schemes, 7 Maharashtra schemes and 4 Pune city (PMC) schemes. Rules checked on official sites in December 2026; PMC details come from news reports because PMC's site could not be reached. More states and cities are coming.",
 of:(a,b)=>`Question ${a} of ${b}`,next:"Next",back:"Back",see:"See my schemes",again:"Start again",change:"Change answers",copy:"Copy list",copied:"Copied",copyfail:"Couldn't copy here",
 ageph:"Age in years",ageerr:"Enter an age between 1 and 110",
-q:{age:"How old are you?",gender:"You are a…",area:"Where do you live?",occ:"What is your main work?",inc:"Your family's total income in a year?",ration:"Which ration card does your family have?",caste:"Your social category",flags:"Tick everything that is true"},
+q:{age:"How old are you?",gender:"You are a…",state:"Which state do you live in?",city:"Which city or area?",area:"Where do you live?",occ:"What is your main work?",inc:"Your family's total income in a year?",ration:"Which ration card does your family have?",caste:"Your social category",flags:"Tick everything that is true"},
 flaghint:"Skip this if none apply.",
-o:{gender:["Woman","Man","Other"],area:["Village","Town or city"],
+o:{gender:["Woman","Man","Other"],state:["Maharashtra","Another state or UT"],city:["Pune city (PMC area)","Elsewhere in Maharashtra"],area:["Village","Town or city"],
 occ:["Farmer, on my own land","Farmer, on rented land or sharecropping","Daily-wage or unorganised worker (construction, domestic, factory…)","Street vendor","Artisan (carpenter, tailor, barber, potter…)","Shop or small business","Student","Salaried job, private","Government job","Homemaker","Looking for work","Retired or not working"],
 inc:["Up to ₹1 lakh","₹1 – 2.5 lakh","₹2.5 – 3 lakh","₹3 – 6 lakh","₹6 – 8 lakh","₹8 – 9 lakh","More than ₹9 lakh"],
 ration:["Antyodaya (AAY) card","Priority household (BPL / PHH) card","Other card or no card","Not sure"],
@@ -108,15 +109,15 @@ flags:{tax:"I pay income tax",epf:"I'm in EPF, ESIC or NPS",dis:"I have a disabi
 res:n=>n==1?"1 scheme may fit you":`${n} schemes may fit you`,likely:"Likely fits",check:"Worth checking",why:"Why: ",chk:"Check: ",link:"Official page",
 disc:"This is guidance only, based on your answers and the main central rules. Confirm eligibility on the official page or at your nearest Common Service Centre before applying. Applying is free, so never pay an agent.",
 none:"No scheme matched these answers. Try changing an answer.",
-cats:{health:"Health",farm:"Farmers",home:"Housing",money:"Pension & insurance",bank:"Banking",food:"Food",work:"Work",biz:"Business loans",edu:"Education",women:"Women & girls",dis:"Disability",energy:"Electricity"},
-share:"Schemes I may qualify for (check each official page):"},
-hi:{tag:"स्वतंत्र सहायक · सरकारी वेबसाइट नहीं",h1:"आपके लिए कौन-सी सरकारी योजनाएँ हैं?",sub:"8 छोटे सवालों के जवाब दें। आपकी कोई जानकारी फ़ोन से बाहर नहीं जाती।",
-foot:"केंद्र सरकार की 30 योजनाएँ शामिल हैं। नियम दिसंबर 2026 में आधिकारिक सरकारी साइटों पर जाँचे गए। राज्य योजनाएँ अभी शामिल नहीं हैं।",
+cats:{health:"Health",farm:"Farmers",home:"Housing",money:"Pension & insurance",bank:"Banking",food:"Food",work:"Work",biz:"Business loans",edu:"Education",women:"Women & girls",dis:"Disability",energy:"Electricity",travel:"Travel"},
+share:"Schemes I may qualify for (check each official page):",wa:"Share on WhatsApp",washead:"Government schemes that may fit me:",wafoot:"Find the schemes that fit you:",sc:{mh:"Maharashtra",pune:"Pune city (PMC)",c:"Central"},apply:"Apply: ",soon:"Only central schemes are shown for your state. Maharashtra is the first state covered, and more are coming.",nocity:"City schemes are only available for Pune (PMC) for now."},
+hi:{tag:"स्वतंत्र सहायक · सरकारी वेबसाइट नहीं",h1:"आपके लिए कौन-सी सरकारी योजनाएँ हैं?",sub:"कुछ छोटे सवालों के जवाब दें। आपकी कोई जानकारी फ़ोन से बाहर नहीं जाती।",
+foot:"केंद्र की 30, महाराष्ट्र की 7 और पुणे शहर (PMC) की 4 योजनाएँ शामिल हैं। नियम दिसंबर 2026 में आधिकारिक साइटों पर जाँचे गए; PMC की साइट नहीं खुल सकी, इसलिए PMC की जानकारी समाचारों से ली गई है। और राज्य व शहर जल्द जुड़ेंगे।",
 of:(a,b)=>`सवाल ${a} / ${b}`,next:"आगे",back:"पीछे",see:"मेरी योजनाएँ देखें",again:"फिर से शुरू करें",change:"जवाब बदलें",copy:"सूची कॉपी करें",copied:"कॉपी हो गई",copyfail:"यहाँ कॉपी नहीं हो सका",
 ageph:"उम्र (साल में)",ageerr:"1 से 110 के बीच उम्र लिखें",
-q:{age:"आपकी उम्र कितनी है?",gender:"आप हैं…",area:"आप कहाँ रहते हैं?",occ:"आपका मुख्य काम क्या है?",inc:"आपके परिवार की कुल सालाना आय?",ration:"आपके परिवार के पास कौन-सा राशन कार्ड है?",caste:"आपकी सामाजिक श्रेणी",flags:"जो भी सच हो, उन पर टिक करें"},
+q:{age:"आपकी उम्र कितनी है?",gender:"आप हैं…",state:"आप किस राज्य में रहते हैं?",city:"कौन-सा शहर या इलाक़ा?",area:"आप कहाँ रहते हैं?",occ:"आपका मुख्य काम क्या है?",inc:"आपके परिवार की कुल सालाना आय?",ration:"आपके परिवार के पास कौन-सा राशन कार्ड है?",caste:"आपकी सामाजिक श्रेणी",flags:"जो भी सच हो, उन पर टिक करें"},
 flaghint:"कोई लागू न हो तो सीधे आगे बढ़ें।",
-o:{gender:["महिला","पुरुष","अन्य"],area:["गाँव","कस्बा या शहर"],
+o:{gender:["महिला","पुरुष","अन्य"],state:["महाराष्ट्र","कोई दूसरा राज्य या केंद्रशासित प्रदेश"],city:["पुणे शहर (PMC क्षेत्र)","महाराष्ट्र में कहीं और"],area:["गाँव","कस्बा या शहर"],
 occ:["किसान, अपनी ज़मीन पर","किसान, किराए या बटाई की ज़मीन पर","दिहाड़ी या असंगठित कामगार (निर्माण, घरेलू, फ़ैक्टरी…)","रेहड़ी-पटरी विक्रेता","कारीगर (बढ़ई, दर्ज़ी, नाई, कुम्हार…)","दुकान या छोटा कारोबार","विद्यार्थी","निजी नौकरी","सरकारी नौकरी","गृहिणी / घर का काम","काम की तलाश में","सेवानिवृत्त या काम नहीं करते"],
 inc:["₹1 लाख तक","₹1 – 2.5 लाख","₹2.5 – 3 लाख","₹3 – 6 लाख","₹6 – 8 लाख","₹8 – 9 लाख","₹9 लाख से ज़्यादा"],
 ration:["अंत्योदय (AAY) कार्ड","प्राथमिकता परिवार (BPL / PHH) कार्ड","दूसरा कार्ड या कोई कार्ड नहीं","पता नहीं"],
@@ -125,8 +126,8 @@ flags:{tax:"मैं आयकर भरता/भरती हूँ",epf:"म
 res:n=>`${n} योजनाएँ आपके लिए हो सकती हैं`,likely:"संभवतः पात्र",check:"जाँच लें",why:"क्यों: ",chk:"ध्यान दें: ",link:"आधिकारिक पेज",
 disc:"यह सिर्फ़ मार्गदर्शन है, आपके जवाबों और केंद्र सरकार के मुख्य नियमों पर आधारित। आवेदन से पहले आधिकारिक पेज या नज़दीकी जन सेवा केंद्र (CSC) पर पात्रता पक्की करें। आवेदन मुफ़्त है, इसलिए किसी एजेंट को पैसे न दें।",
 none:"इन जवाबों से कोई योजना नहीं मिली। कोई जवाब बदलकर देखें।",
-cats:{health:"स्वास्थ्य",farm:"किसान",home:"आवास",money:"पेंशन और बीमा",bank:"बैंकिंग",food:"अनाज",work:"रोज़गार",biz:"कारोबार कर्ज़",edu:"शिक्षा",women:"महिलाएँ और बेटियाँ",dis:"दिव्यांगता",energy:"बिजली"},
-share:"योजनाएँ जिनके लिए मैं पात्र हो सकता/सकती हूँ (हर एक का आधिकारिक पेज जाँचें):"}};
+cats:{health:"स्वास्थ्य",farm:"किसान",home:"आवास",money:"पेंशन और बीमा",bank:"बैंकिंग",food:"अनाज",work:"रोज़गार",biz:"कारोबार कर्ज़",edu:"शिक्षा",women:"महिलाएँ और बेटियाँ",dis:"दिव्यांगता",energy:"बिजली",travel:"यात्रा"},
+share:"योजनाएँ जिनके लिए मैं पात्र हो सकता/सकती हूँ (हर एक का आधिकारिक पेज जाँचें):",wa:"WhatsApp पर भेजें",washead:"सरकारी योजनाएँ जो मेरे लिए हो सकती हैं:",wafoot:"अपने लिए योजनाएँ यहाँ देखें:",sc:{mh:"महाराष्ट्र",pune:"पुणे शहर (PMC)",c:"केंद्र"},apply:"आवेदन: ",soon:"आपके राज्य के लिए अभी सिर्फ़ केंद्र की योजनाएँ दिख रही हैं। महाराष्ट्र पहला राज्य है, और राज्य जल्द जुड़ेंगे।",nocity:"शहर की योजनाएँ फ़िलहाल सिर्फ़ पुणे (PMC) के लिए हैं।"}};
 
 // Reasons shown under "Why"
 const R={
@@ -167,7 +168,15 @@ girl:["You have a daughter under 10","आपकी 10 साल से छोट
 widow:["You are a widow aged 40+","आप 40+ उम्र की विधवा हैं"],
 dis:["You have a disability of 40% or more","आपको 40% या ज़्यादा दिव्यांगता है"],
 own:["You own your house","आपका अपना घर है"],
-bpl:["Your family may count as BPL (ration card or low income)","आपका परिवार BPL में आ सकता है (राशन कार्ड या कम आय)"]};
+bpl:["Your family may count as BPL (ration card or low income)","आपका परिवार BPL में आ सकता है (राशन कार्ड या कम आय)"],
+mhres:["You live in Maharashtra","आप महाराष्ट्र में रहते हैं"],
+w2165:["You are a woman aged 21 to 65","आप 21 से 65 उम्र की महिला हैं"],
+inc1:["Family income is up to ₹1 lakh a year","परिवार की आय ₹1 लाख सालाना तक है"],
+pune:["You live in PMC limits in Pune","आप पुणे में PMC सीमा में रहते हैं"],
+inc16:["Your family income may be under ₹1.6 lakh a year","आपके परिवार की आय ₹1.6 लाख सालाना से कम हो सकती है"],
+wany:["You are a woman","आप महिला हैं"],
+widowany:["You are a widow","आप विधवा हैं"],
+a65:["You are 65 or older","आपकी उम्र 65 या ज़्यादा है"]};
 
 const OCC=["farmown","farmt","worker","vendor","artisan","biz","student","pvt","govt","home","seek","retired"];
 const UNORG=["farmt","worker","vendor","artisan"];
@@ -295,20 +304,66 @@ t:p=>p.f.dis&&p.inc<=3?[p.inc<=2?1:2,["dis"]]:null},
 {id:"surya",cat:"energy",url:"https://myscheme.gov.in/schemes/pmsgmb",
 en:["PM Surya Ghar Muft Bijli","A subsidy of ₹30,000 to ₹78,000 for rooftop solar, to cut your electricity bill.","For households that own a house with a suitable roof and a valid electricity connection, and haven't had a solar subsidy before."],
 hi:["पीएम सूर्य घर मुफ़्त बिजली","छत पर सोलर के लिए ₹30,000 से ₹78,000 तक सब्सिडी, बिजली का बिल घटाने के लिए।","उन परिवारों के लिए जिनका अपना घर, सोलर लायक छत और वैध बिजली कनेक्शन है, और जिन्होंने पहले सोलर सब्सिडी नहीं ली।"],
-t:p=>p.f.own?[1,["own"]]:null}];
+t:p=>p.f.own?[1,["own"]]:null},
+{id:"mlb",sc:"mh",cat:"women",url:"https://myscheme.gov.in/schemes/mmlby",
+en:["Mukhyamantri Majhi Ladki Bahin Yojana","₹1,500 a month paid into the woman's Aadhaar-linked bank account.","For women aged 21 to 65 living in Maharashtra, with family income up to ₹2.5 lakh. Families with an income tax payer, a government employee or a four-wheeler (tractors don't count) are left out."],
+hi:["मुख्यमंत्री माझी लाडकी बहीण योजना","महिला के आधार से जुड़े बैंक खाते में हर महीने ₹1,500।","महाराष्ट्र में रहने वाली 21 से 65 उम्र की महिलाओं के लिए, जिनके परिवार की आय ₹2.5 लाख तक है। जिन परिवारों में कोई आयकरदाता, सरकारी कर्मचारी या चार पहिया वाहन (ट्रैक्टर छोड़कर) है, वे इसमें नहीं आते।"],
+t:p=>p.mh&&p.g==0&&p.age>=21&&p.age<=65&&p.inc<=1&&!p.f.tax&&p.occ!="govt"?[1,["mhres","w2165","inc25"]]:null},
+{id:"mjpjay",sc:"mh",cat:"health",url:"https://www.jeevandayee.gov.in/MJPJAY/RGJAY.jsp",
+en:["Mahatma Jyotirao Phule Jan Arogya Yojana","Free hospital treatment at listed hospitals, together with PM-JAY's ₹5 lakh a year cover.","For Maharashtra families with a ration card of any colour, including white, linked to Aadhaar."],
+hi:["महात्मा ज्योतिराव फुले जन आरोग्य योजना","सूचीबद्ध अस्पतालों में मुफ़्त इलाज, PM-JAY के ₹5 लाख सालाना कवर के साथ।","महाराष्ट्र के उन परिवारों के लिए जिनके पास किसी भी रंग का राशन कार्ड (सफ़ेद भी) आधार से जुड़ा है।"],
+t:p=>p.mh?[1,["mhres"]]:null},
+{id:"namo",sc:"mh",cat:"farm",url:"https://myscheme.gov.in/hi/schemes/namo-shetkari-mahasanman-nidhi-yojana",
+en:["Namo Shetkari Mahasanman Nidhi","₹6,000 a year from the state, on top of PM-KISAN's ₹6,000.","For Maharashtra farm families registered on PM-KISAN, with an Aadhaar-linked bank account and e-KYC done."],
+hi:["नमो शेतकरी महासन्मान निधि","राज्य की ओर से हर साल ₹6,000, पीएम-किसान के ₹6,000 के अलावा।","पीएम-किसान में पंजीकृत महाराष्ट्र के किसान परिवारों के लिए, जिनका बैंक खाता आधार से जुड़ा है और e-KYC हो चुका है।"],
+t:p=>p.mh&&p.occ=="farmown"&&!p.f.tax?[1,["mhres","farmown"]]:null},
+{id:"lekladki",sc:"mh",cat:"women",url:"https://icds.gov.in/mr/node/624",
+en:["Lek Ladki Yojana","₹1,01,000 for a daughter in five steps, from ₹5,000 at birth to ₹75,000 at age 18.","For daughters born on or after 1 April 2023, in Maharashtra families with a yellow or orange ration card and income up to ₹1 lakh."],
+hi:["लेक लाडकी योजना","बेटी के लिए पाँच किस्तों में ₹1,01,000, जन्म पर ₹5,000 से 18 की उम्र पर ₹75,000 तक।","1 अप्रैल 2023 या उसके बाद जन्मी बेटियों के लिए, महाराष्ट्र के पीले या केसरी राशन कार्ड वाले उन परिवारों में जिनकी आय ₹1 लाख तक है।"],
+t:p=>p.mh&&p.f.girl&&p.inc==0?[2,["mhres","girl","inc1"]]:null},
+{id:"sgnay",sc:"mh",cat:"money",url:"https://pune.gov.in/?p=23804",
+en:["Sanjay Gandhi Niradhar Anudan Yojana","Monthly state pension of ₹1,500 (₹2,500 for persons with disabilities from October 2025).","For people under 65 with family income up to ₹21,000 a year who are disabled, widowed, divorced, orphaned or seriously ill. Apply at your tehsil office."],
+hi:["संजय गांधी निराधार अनुदान योजना","राज्य की ओर से हर महीने ₹1,500 पेंशन (दिव्यांगजनों को अक्टूबर 2025 से ₹2,500)।","65 से कम उम्र के उन लोगों के लिए जिनकी पारिवारिक आय ₹21,000 सालाना तक है और जो दिव्यांग, विधवा, तलाक़शुदा, अनाथ या गंभीर रूप से बीमार हैं। तहसील कार्यालय में आवेदन करें।"],
+t:p=>p.mh&&p.age<65&&p.inc==0&&(p.f.dis||p.f.widow)?[2,["mhres",p.f.dis?"dis":"widowany","inc1"]]:null},
+{id:"shravan",sc:"mh",cat:"money",url:"https://pune.gov.in/?p=23813",
+en:["Shravanbal Seva Rajya Nivruttivetan Yojana","Monthly state pension of ₹1,500 for older people with very low income.","For people 65+ with family income up to ₹21,000 a year, or from a BPL family. Apply at your tehsil office."],
+hi:["श्रावणबाळ सेवा राज्य निवृत्तिवेतन योजना","बहुत कम आय वाले बुज़ुर्गों के लिए राज्य की ओर से हर महीने ₹1,500 पेंशन।","65+ उम्र के उन लोगों के लिए जिनकी पारिवारिक आय ₹21,000 सालाना तक है, या जो BPL परिवार से हैं। तहसील कार्यालय में आवेदन करें।"],
+t:p=>p.mh&&p.age>=65&&(p.inc==0||p.ration<2)?[2,["mhres","a65","bpl"]]:null},
+{id:"annapurna",sc:"mh",cat:"women",url:"https://en.vikaspedia.in/viewcontent/schemesall/state-specific-schemes/welfare-schemes-of-maharashtra/mukhyamantri-annapurna-yojana",
+en:["Mukhyamantri Annapurna Yojana","Three free LPG cylinder refills a year.","For women who get Ladki Bahin or Ujjwala benefits, with the gas connection in their name."],
+hi:["मुख्यमंत्री अन्नपूर्णा योजना","हर साल तीन एलपीजी सिलेंडर मुफ़्त भरवाना।","उन महिलाओं के लिए जिन्हें लाडकी बहीण या उज्ज्वला का लाभ मिलता है और गैस कनेक्शन उनके नाम पर है।"],
+t:p=>p.mh&&p.g==0&&p.age>=21&&p.age<=65&&p.inc<=1&&!p.f.tax?[2,["mhres","w2165"]]:null},
+{id:"pmcmed",sc:"pune",cat:"health",url:"",
+en:["Urban Poor Medical Assistance (PMC)","Help with private hospital bills: up to ₹1 lakh, or ₹2 lakh for serious illness such as cancer, heart or kidney disease.","For families in PMC limits with income under ₹1.6 lakh a year.","On the PMC CARE app or at your PMC ward office."],
+hi:["शहरी गरीब वैद्यकीय सहायता योजना (PMC)","निजी अस्पताल के बिल में मदद: ₹1 लाख तक, या कैंसर, दिल या किडनी जैसी गंभीर बीमारी में ₹2 लाख तक।","PMC सीमा में रहने वाले उन परिवारों के लिए जिनकी आय ₹1.6 लाख सालाना से कम है।","PMC CARE ऐप पर या अपने PMC वार्ड कार्यालय में।"],
+t:p=>p.pune&&p.inc<=1?[p.inc==0?1:2,["pune",p.inc==0?"inc1":"inc16"]]:null},
+{id:"pmcschol",sc:"pune",cat:"edu",url:"",
+en:["PMC scholarships after Class 10 and 12","₹15,000 after Class 10 (Maulana Abul Kalam Azad scheme) and ₹25,000 after Class 12 (Annabhau Sathe scheme).","Needs at least 80% marks (70% for backward classes, 55% for students with 40%+ disability). A family income cap of ₹8 lakh has been proposed.","On the PMC CARE app or at your PMC ward office."],
+hi:["10वीं और 12वीं के बाद PMC छात्रवृत्ति","10वीं के बाद ₹15,000 (मौलाना अबुल कलाम आज़ाद योजना) और 12वीं के बाद ₹25,000 (अण्णाभाऊ साठे योजना)।","कम से कम 80% अंक चाहिए (पिछड़े वर्गों के लिए 70%, 40%+ दिव्यांग छात्रों के लिए 55%)। ₹8 लाख पारिवारिक आय सीमा का प्रस्ताव है।","PMC CARE ऐप पर या अपने PMC वार्ड कार्यालय में।"],
+t:p=>p.pune&&p.occ=="student"?[2,["pune","student"]]:null},
+{id:"pmctax",sc:"pune",cat:"home",url:"",
+en:["50% property tax waiver for women (PMC)","Half off the property tax on your home.","For women who own a home of up to 500 sq ft in PMC limits. Announced in the 2026–27 budget.","At your PMC ward office or property tax office."],
+hi:["महिलाओं के लिए 50% संपत्ति कर छूट (PMC)","आपके घर के संपत्ति कर में आधी छूट।","PMC सीमा में 500 वर्ग फ़ुट तक के घर की मालिक महिलाओं के लिए। 2026–27 के बजट में घोषित।","अपने PMC वार्ड कार्यालय या संपत्ति कर कार्यालय में।"],
+t:p=>p.pune&&p.g==0&&p.f.own?[2,["pune","wany","own"]]:null},
+{id:"pmpml",sc:"pune",cat:"travel",url:"",
+en:["Half-price PMPML bus travel","50% off PMPML bus fares, paid for by PMC.","For women and people over 60. Announced in the 2026–27 budget, so check whether it has started.","Ask at a PMPML pass centre."],
+hi:["PMPML बस में आधा किराया","PMPML बस किराए में 50% छूट, जिसका खर्च PMC उठाएगा।","महिलाओं और 60 से ज़्यादा उम्र के लोगों के लिए। 2026–27 के बजट में घोषित, इसलिए पता करें कि शुरू हुई या नहीं।","PMPML पास केंद्र पर पूछें।"],
+t:p=>p.pune&&(p.g==0||p.age>60)?[2,["pune",p.g==0?"wany":"a60"]]:null}];
 
 // Turn raw answers into a profile and match every scheme
 function profile(a){const f={};(a.flags||[]).forEach(k=>f[k]=1);
 const g=a.gender;if(g!=0){delete f.preg;delete f.widow}
 const caste=a.caste,ration=a.ration==null?3:a.ration;
-return{age:+a.age,g,area:a.area,occ:OCC[a.occ],inc:a.inc,ration:ration>1?2:ration,caste,scst:caste===0||caste===1,f,bpl:ration<2||a.inc===0}}
+const mh=a.state===0,pune=mh&&a.area===1&&a.city===0;
+return{mh,pune,age:+a.age,g,area:a.area,occ:OCC[a.occ],inc:a.inc,ration:ration>1?2:ration,caste,scst:caste===0||caste===1,f,bpl:ration<2||a.inc===0}}
 function match(a){const p=profile(a),out=[];S.forEach(s=>{const r=s.t(p);if(r)out.push({s,lvl:r[0],why:r[1]})});
-return out.sort((x,y)=>x.lvl-y.lvl)}
+const O={pune:0,mh:1,c:2};return out.sort((x,y)=>x.lvl-y.lvl||O[x.s.sc||"c"]-O[y.s.sc||"c"])}
 //</data>
 if(typeof document!=="undefined"){
 const $=i=>document.getElementById(i),app=$("app");
 const FL=["tax","epf","dis","preg","widow","girl","nopucca","nolpg","own","nobank"];
-const STEPS=["age","gender","area","occ","inc","ration","caste","flags"];
+const SITE="https://iamitgawari.github.io/sarkari-scheme-finder/";
+const steps=()=>["age","gender","state","area"].concat(st.a.state===0&&st.a.area===1?["city"]:[],["occ","inc","ration","caste","flags"]);
 let st={lang:/^hi/i.test(navigator.language||"")?"hi":"en",i:0,a:{flags:[]},done:false};
 const L=()=>T[st.lang];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -316,7 +371,7 @@ function save(){}
 function head(){const t=L();document.documentElement.lang=st.lang;["tag","h1","sub","foot"].forEach(k=>$(k).textContent=t[k]);
 $("l-hi").setAttribute("aria-pressed",st.lang=="hi");$("l-en").setAttribute("aria-pressed",st.lang=="en")}
 function render(){head();st.done?results():ask();save()}
-function ask(){const t=L(),k=STEPS[st.i],n=STEPS.length,v=st.a[k];let body="";
+function ask(){const S2=steps();if(st.i>=S2.length)st.i=S2.length-1;const t=L(),k=S2[st.i],n=S2.length,v=st.a[k];let body="";
 if(k=="age")body=`<input id="age" type="number" inputmode="numeric" min="1" max="110" placeholder="${esc(t.ageph)}" value="${v==null?"":esc(v)}"><p class="err" id="err"></p>`;
 else if(k=="flags"){const list=FL.filter(x=>!((x=="preg"||x=="widow")&&st.a.gender!=0));
 body=`<p class="hint">${esc(t.flaghint)}</p><div class="opts">${list.map(x=>`<button type="button" class="opt" role="checkbox" data-f="${x}" aria-checked="${st.a.flags.includes(x)}"><span class="tick">${st.a.flags.includes(x)?"✓":""}</span>${esc(t.o.flags[x])}</button>`).join("")}</div>`}
@@ -329,25 +384,26 @@ app.querySelectorAll("[data-v]").forEach(b=>b.addEventListener("click",()=>{st.a
 app.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{const x=b.dataset.f,fl=st.a.flags,on=fl.includes(x);if(on)fl.splice(fl.indexOf(x),1);else fl.push(x);b.setAttribute("aria-checked",!on);b.querySelector(".tick").textContent=on?"":"✓";save()}));
 $("back")?.addEventListener("click",()=>{st.i--;render()});
 $("next")?.addEventListener("click",go)}
-function go(){const k=STEPS[st.i];
+function go(){const k=steps()[st.i];
 if(k=="age"){const n=parseInt($("age").value,10);if(!(n>=1&&n<=110)){$("err").textContent=L().ageerr;return}st.a.age=n}
 if(k=="gender"&&st.a.gender!=0)st.a.flags=st.a.flags.filter(x=>x!="preg"&&x!="widow");
-if(st.i<STEPS.length-1){st.i++;render();if(app.getBoundingClientRect().top<0)app.scrollIntoView({block:"start"})}else{st.done=true;render();window.scrollTo({top:0,behavior:"smooth"})}}
+if(st.i<steps().length-1){st.i++;render();if(app.getBoundingClientRect().top<0)app.scrollIntoView({block:"start"})}else{st.done=true;render();window.scrollTo({top:0,behavior:"smooth"})}}
 function card(m,t){const d=m.s[st.lang],lv=m.lvl==1;
-return`<article class="s"><div class="k"><span class="pill ${lv?"a":"c"}">${esc(lv?t.likely:t.check)}</span><span class="cat">${esc(t.cats[m.s.cat])}</span></div>
+return`<article class="s"><div class="k"><span class="pill ${lv?"a":"c"}">${esc(lv?t.likely:t.check)}</span><span class="cat">${esc(t.sc[m.s.sc||"c"])} · ${esc(t.cats[m.s.cat])}</span></div>
 <h4>${esc(d[0])}</h4><p>${esc(d[1])}</p><p class="why"><b>${esc(t.why)}</b>${esc(m.why.map(r=>R[r][st.lang=="hi"?1:0]).join("; "))}${st.lang=="hi"?"।":"."}</p>
-<p class="chk"><b>${esc(t.chk)}</b>${esc(d[2])}</p><a href="${esc(m.s.url)}" target="_blank" rel="noopener">${esc(t.link)} ↗</a></article>`}
+<p class="chk"><b>${esc(t.chk)}</b>${esc(d[2])}</p>${d[3]?`<p class="chk"><b>${esc(t.apply)}</b>${esc(d[3])}</p>`:""}${m.s.url?`<a href="${esc(m.s.url)}" target="_blank" rel="noopener">${esc(t.link)} ↗</a>`:""}</article>`}
 let last=[];
 function results(){const t=L(),m=match(st.a);last=m;const a=m.filter(x=>x.lvl==1),c=m.filter(x=>x.lvl==2);
 app.innerHTML=`<h2>${esc(t.res(m.length))}</h2><p class="note">${esc(t.disc)}</p>
 <div class="sum"><div class="a"><b>${a.length}</b>${esc(t.likely)}</div><div class="c"><b>${c.length}</b>${esc(t.check)}</div></div>
+${st.a.state===1?`<p class="note">${esc(t.soon)}</p>`:st.a.area===1&&st.a.city===1?`<p class="note">${esc(t.nocity)}</p>`:""}
 ${m.length?"":`<p>${esc(t.none)}</p>`}
 ${a.length?`<h3>${esc(t.likely)}</h3><div class="list" id="list">${a.map(x=>card(x,t)).join("")}</div>`:""}
 ${c.length?`<h3>${esc(t.check)}</h3><div class="list">${c.map(x=>card(x,t)).join("")}</div>`:""}
-<div class="acts">${m.length?`<button type="button" class="btn" id="copy">${esc(t.copy)}</button>`:""}<button type="button" class="btn ghost" id="change">${esc(t.change)}</button><button type="button" class="btn ghost" id="again">${esc(t.again)}</button></div>`;
+<div class="acts">${m.length?`<a class="btn wa" href="https://wa.me/?text=${encodeURIComponent(t.washead+"\n"+m.map(x=>"• "+x.s[st.lang][0]).join("\n")+"\n\n"+t.wafoot+" "+SITE)}" target="_blank" rel="noopener">${esc(t.wa)}</a><button type="button" class="btn ghost" id="copy">${esc(t.copy)}</button>`:""}<button type="button" class="btn ghost" id="change">${esc(t.change)}</button><button type="button" class="btn ghost" id="again">${esc(t.again)}</button></div>`;
 $("change").addEventListener("click",()=>{st.done=false;st.i=0;render()});
 $("again").addEventListener("click",()=>{st.done=false;st.i=0;st.a={flags:[]};render()});
-$("copy")?.addEventListener("click",async e=>{const b=e.currentTarget,txt=t.share+"\n"+m.map(x=>`• ${x.s[st.lang][0]}: ${x.s[st.lang][1]} ${x.s.url}`).join("\n");
+$("copy")?.addEventListener("click",async e=>{const b=e.currentTarget,txt=t.share+"\n"+m.map(x=>`• ${x.s[st.lang][0]}: ${x.s[st.lang][1]}${x.s.url?" "+x.s.url:""}`).join("\n")+"\n\n"+t.wafoot+" "+SITE;
 try{await navigator.clipboard.writeText(txt);b.textContent=t.copied}catch(_){b.textContent=t.copyfail}})}
 $("l-hi").addEventListener("click",()=>{st.lang="hi";render()});
 $("l-en").addEventListener("click",()=>{st.lang="en";render()});
