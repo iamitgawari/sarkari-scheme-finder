@@ -41,7 +41,7 @@ h2{font-size:clamp(23px,5vw,28px);line-height:1.2;margin:0 0 14px}
 .hint{color:var(--soft);font-size:15px;margin:-8px 0 12px}
 .opts{display:grid;gap:10px}
 .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:start;min-height:54px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);font:600 17px/1.3 Mukta,sans-serif;cursor:pointer}
-.opt:hover{border-color:var(--go)}
+@media(hover:hover){.opt:hover{border-color:var(--go)}}
 .opt[aria-pressed=true],.opt[aria-checked=true]{border-color:var(--go);background:var(--golt)}
 .opt .tick{flex:none;width:24px;height:24px;border:2px solid var(--soft);border-radius:7px;display:grid;place-items:center;font-size:16px;line-height:1}
 .opt[aria-checked=true] .tick{background:var(--go);border-color:var(--go);color:var(--goink)}
@@ -332,10 +332,10 @@ $("next")?.addEventListener("click",go)}
 function go(){const k=STEPS[st.i];
 if(k=="age"){const n=parseInt($("age").value,10);if(!(n>=1&&n<=110)){$("err").textContent=L().ageerr;return}st.a.age=n}
 if(k=="gender"&&st.a.gender!=0)st.a.flags=st.a.flags.filter(x=>x!="preg"&&x!="widow");
-if(st.i<STEPS.length-1){st.i++;render()}else{st.done=true;render();window.scrollTo({top:0,behavior:"smooth"})}}
+if(st.i<STEPS.length-1){st.i++;render();if(app.getBoundingClientRect().top<0)app.scrollIntoView({block:"start"})}else{st.done=true;render();window.scrollTo({top:0,behavior:"smooth"})}}
 function card(m,t){const d=m.s[st.lang],lv=m.lvl==1;
 return`<article class="s"><div class="k"><span class="pill ${lv?"a":"c"}">${esc(lv?t.likely:t.check)}</span><span class="cat">${esc(t.cats[m.s.cat])}</span></div>
-<h4>${esc(d[0])}</h4><p>${esc(d[1])}</p><p class="why"><b>${esc(t.why)}</b>${esc(m.why.map(r=>R[r][st.lang=="hi"?1:0]).join("; "))}.</p>
+<h4>${esc(d[0])}</h4><p>${esc(d[1])}</p><p class="why"><b>${esc(t.why)}</b>${esc(m.why.map(r=>R[r][st.lang=="hi"?1:0]).join("; "))}${st.lang=="hi"?"।":"."}</p>
 <p class="chk"><b>${esc(t.chk)}</b>${esc(d[2])}</p><a href="${esc(m.s.url)}" target="_blank" rel="noopener">${esc(t.link)} ↗</a></article>`}
 let last=[];
 function results(){const t=L(),m=match(st.a);last=m;const a=m.filter(x=>x.lvl==1),c=m.filter(x=>x.lvl==2);
