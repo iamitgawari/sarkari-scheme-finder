@@ -100,7 +100,7 @@ footer{max-width:720px;margin:0 auto;padding:0 16px 40px;color:var(--soft);font-
 //<data>
 const T={
 en:{tag:"Independent helper · not a government website",h1:"Which government schemes fit you?",sub:"Answer a few quick questions. Nothing you enter leaves your phone.",
-foot:"Checks you against 42 schemes in detail and lists 21 more, across central, Maharashtra, Pune city, welfare board and gram panchayat levels. For every state and UT it links to the full official list on myScheme. Rules checked in December 2026; Pune (PMC) details come from news reports because PMC's site could not be reached.",
+foot:"Checks you against 42 schemes in detail. Browse all schemes lists every other scheme added so far from myScheme, the government's official scheme portal, across central, state, Pune city, welfare board and gram panchayat levels. Rules checked in December 2026; Pune (PMC) details come from news reports because PMC's site could not be reached.",
 of:(a,b)=>`Question ${a} of ${b}`,next:"Next",back:"Back",see:"See my schemes",again:"Start again",change:"Change answers",copy:"Copy list",copied:"Copied",copyfail:"Couldn't copy here",
 ageph:"Age in years",ageerr:"Enter an age between 1 and 110",
 q:{age:"How old are you?",gender:"You are a…",state:"Which state do you live in?",city:"Which city or area?",area:"Where do you live?",occ:"What is your main work?",inc:"Your family's total income in a year?",ration:"Which ration card does your family have?",caste:"Your social category",flags:"Tick everything that is true"},
@@ -114,10 +114,10 @@ flags:{tax:"I pay income tax",epf:"I'm in EPF, ESIC or NPS",dis:"I have a disabi
 res:n=>n==1?"1 scheme may fit you":`${n} schemes may fit you`,likely:"Likely fits",check:"Worth checking",why:"Why: ",chk:"Check: ",link:"Official page",
 disc:"This is guidance only, based on your answers and the main government rules. Confirm eligibility on the official page or at your nearest Common Service Centre before applying. Applying is free, so never pay an agent.",
 none:"No scheme matched these answers. Try changing an answer.",
-cats:{health:"Health",farm:"Farmers",home:"Housing",money:"Pension & insurance",bank:"Banking",food:"Food",work:"Work",biz:"Business loans",edu:"Education",women:"Women & girls",dis:"Disability",energy:"Electricity",travel:"Travel"},
-share:"Schemes I may qualify for (check each official page):",wa:"Share on WhatsApp",washead:"Government schemes that may fit me:",wafoot:"Find the schemes that fit you:",sc:{mh:"Maharashtra",pune:"Pune city (PMC)",c:"Central",gp:"Gram panchayat",board:"Welfare board"},stpick:"Pick your state or UT",browse:"Browse all schemes",back2:"Back to questions",q2:"Search by name or word",allv:"All levels",allc:"All categories",shown:n=>`${n} schemes`,more:"See more schemes",mysst:s=>`All ${s} schemes on myScheme (official list)`,myscen:"All central schemes on myScheme (official list)",gptip:"Gram panchayat: many rural schemes are applied for through your panchayat. Ask your Gram Sevak or panchayat office which ones are open now.",fits:"Fits: ",apply:"Apply: ",soon:"For your state, the checks below cover central schemes. Use the official myScheme link under See more schemes for your state's own schemes.",nocity:"City schemes are only available for Pune (PMC) for now."},
+cats:{health:"Health",farm:"Farmers",home:"Housing",money:"Pension & insurance",bank:"Banking",food:"Food",work:"Work",biz:"Business loans",edu:"Education",women:"Women & girls",dis:"Disability",energy:"Electricity",travel:"Travel",arts:"Arts, culture & sports",sci:"Science & research",other:"Other"},
+share:"Schemes I may qualify for (check each official page):",wa:"Share on WhatsApp",washead:"Government schemes that may fit me:",wafoot:"Find the schemes that fit you:",sc:{mh:"Maharashtra",pune:"Pune city (PMC)",c:"Central",gp:"Gram panchayat",board:"Welfare board"},stpick:"Pick your state or UT",browse:"Browse all schemes",back2:"Back to questions",q2:"Search by name or word",allv:"All levels",allc:"All categories",shown:n=>`${n} schemes`,more:"See more schemes",mysst:s=>`All ${s} schemes on myScheme (official list)`,myscen:"All central schemes on myScheme (official list)",gptip:"Gram panchayat: many rural schemes are applied for through your panchayat. Ask your Gram Sevak or panchayat office which ones are open now.",fits:"Fits: ",apply:"Apply: ",soon:"For your state, the checks below cover central schemes. Use the official myScheme link under See more schemes for your state's own schemes.",nocity:"City schemes are only available for Pune (PMC) for now.",bnote:"Check who can apply on the official page.",smore:"Show more",allst:"All states and UTs",bload:"Loading more schemes…",cnt:(n,c)=>`${n} schemes listed, ${c} checked in detail`},
 hi:{tag:"स्वतंत्र सहायक · सरकारी वेबसाइट नहीं",h1:"आपके लिए कौन-सी सरकारी योजनाएँ हैं?",sub:"कुछ छोटे सवालों के जवाब दें। आपकी कोई जानकारी फ़ोन से बाहर नहीं जाती।",
-foot:"42 योजनाओं पर आपकी पात्रता जाँचता है और 21 और योजनाएँ दिखाता है: केंद्र, महाराष्ट्र, पुणे शहर, कल्याण बोर्ड और ग्राम पंचायत स्तर की। हर राज्य और केंद्रशासित प्रदेश की पूरी आधिकारिक सूची के लिए myScheme का लिंक देता है। नियम दिसंबर 2026 में जाँचे गए; PMC की साइट नहीं खुल सकी, इसलिए पुणे (PMC) की जानकारी समाचारों से ली गई है।",
+foot:"42 योजनाओं पर आपकी पात्रता की पूरी जाँच करता है। 'सभी योजनाएँ देखें' में सरकार के आधिकारिक पोर्टल myScheme से अब तक जोड़ी गई बाकी सभी योजनाएँ हैं: केंद्र, राज्य, पुणे शहर, कल्याण बोर्ड और ग्राम पंचायत स्तर की। नियम दिसंबर 2026 में जाँचे गए; PMC की साइट नहीं खुल सकी, इसलिए पुणे (PMC) की जानकारी समाचारों से ली गई है।",
 of:(a,b)=>`सवाल ${a} / ${b}`,next:"आगे",back:"पीछे",see:"मेरी योजनाएँ देखें",again:"फिर से शुरू करें",change:"जवाब बदलें",copy:"सूची कॉपी करें",copied:"कॉपी हो गई",copyfail:"यहाँ कॉपी नहीं हो सका",
 ageph:"उम्र (साल में)",ageerr:"1 से 110 के बीच उम्र लिखें",
 q:{age:"आपकी उम्र कितनी है?",gender:"आप हैं…",state:"आप किस राज्य में रहते हैं?",city:"कौन-सा शहर या इलाक़ा?",area:"आप कहाँ रहते हैं?",occ:"आपका मुख्य काम क्या है?",inc:"आपके परिवार की कुल सालाना आय?",ration:"आपके परिवार के पास कौन-सा राशन कार्ड है?",caste:"आपकी सामाजिक श्रेणी",flags:"जो भी सच हो, उन पर टिक करें"},
@@ -131,8 +131,8 @@ flags:{tax:"मैं आयकर भरता/भरती हूँ",epf:"म
 res:n=>`${n} योजनाएँ आपके लिए हो सकती हैं`,likely:"संभवतः पात्र",check:"जाँच लें",why:"क्यों: ",chk:"ध्यान दें: ",link:"आधिकारिक पेज",
 disc:"यह सिर्फ़ मार्गदर्शन है, आपके जवाबों और सरकार के मुख्य नियमों पर आधारित। आवेदन से पहले आधिकारिक पेज या नज़दीकी जन सेवा केंद्र (CSC) पर पात्रता पक्की करें। आवेदन मुफ़्त है, इसलिए किसी एजेंट को पैसे न दें।",
 none:"इन जवाबों से कोई योजना नहीं मिली। कोई जवाब बदलकर देखें।",
-cats:{health:"स्वास्थ्य",farm:"किसान",home:"आवास",money:"पेंशन और बीमा",bank:"बैंकिंग",food:"अनाज",work:"रोज़गार",biz:"कारोबार कर्ज़",edu:"शिक्षा",women:"महिलाएँ और बेटियाँ",dis:"दिव्यांगता",energy:"बिजली",travel:"यात्रा"},
-share:"योजनाएँ जिनके लिए मैं पात्र हो सकता/सकती हूँ (हर एक का आधिकारिक पेज जाँचें):",wa:"WhatsApp पर भेजें",washead:"सरकारी योजनाएँ जो मेरे लिए हो सकती हैं:",wafoot:"अपने लिए योजनाएँ यहाँ देखें:",sc:{mh:"महाराष्ट्र",pune:"पुणे शहर (PMC)",c:"केंद्र",gp:"ग्राम पंचायत",board:"कल्याण बोर्ड"},stpick:"अपना राज्य या केंद्रशासित प्रदेश चुनें",browse:"सभी योजनाएँ देखें",back2:"सवालों पर वापस",q2:"नाम या शब्द से खोजें",allv:"सभी स्तर",allc:"सभी श्रेणियाँ",shown:n=>`${n} योजनाएँ`,more:"और योजनाएँ देखें",mysst:s=>`myScheme पर ${s} की सभी योजनाएँ (आधिकारिक सूची)`,myscen:"myScheme पर केंद्र की सभी योजनाएँ (आधिकारिक सूची)",gptip:"ग्राम पंचायत: गाँव की कई योजनाओं के लिए आवेदन पंचायत के ज़रिए होता है। अपने ग्राम सेवक या पंचायत कार्यालय से पूछें कि अभी कौन-सी खुली हैं।",fits:"किसके लिए: ",apply:"आवेदन: ",soon:"आपके राज्य के लिए नीचे केंद्र की योजनाओं की जाँच है। अपने राज्य की योजनाओं के लिए 'और योजनाएँ देखें' में myScheme का आधिकारिक लिंक खोलें।",nocity:"शहर की योजनाएँ फ़िलहाल सिर्फ़ पुणे (PMC) के लिए हैं।"}};
+cats:{health:"स्वास्थ्य",farm:"किसान",home:"आवास",money:"पेंशन और बीमा",bank:"बैंकिंग",food:"अनाज",work:"रोज़गार",biz:"कारोबार कर्ज़",edu:"शिक्षा",women:"महिलाएँ और बेटियाँ",dis:"दिव्यांगता",energy:"बिजली",travel:"यात्रा",arts:"कला, संस्कृति और खेल",sci:"विज्ञान और शोध",other:"अन्य"},
+share:"योजनाएँ जिनके लिए मैं पात्र हो सकता/सकती हूँ (हर एक का आधिकारिक पेज जाँचें):",wa:"WhatsApp पर भेजें",washead:"सरकारी योजनाएँ जो मेरे लिए हो सकती हैं:",wafoot:"अपने लिए योजनाएँ यहाँ देखें:",sc:{mh:"महाराष्ट्र",pune:"पुणे शहर (PMC)",c:"केंद्र",gp:"ग्राम पंचायत",board:"कल्याण बोर्ड"},stpick:"अपना राज्य या केंद्रशासित प्रदेश चुनें",browse:"सभी योजनाएँ देखें",back2:"सवालों पर वापस",q2:"नाम या शब्द से खोजें",allv:"सभी स्तर",allc:"सभी श्रेणियाँ",shown:n=>`${n} योजनाएँ`,more:"और योजनाएँ देखें",mysst:s=>`myScheme पर ${s} की सभी योजनाएँ (आधिकारिक सूची)`,myscen:"myScheme पर केंद्र की सभी योजनाएँ (आधिकारिक सूची)",gptip:"ग्राम पंचायत: गाँव की कई योजनाओं के लिए आवेदन पंचायत के ज़रिए होता है। अपने ग्राम सेवक या पंचायत कार्यालय से पूछें कि अभी कौन-सी खुली हैं।",fits:"किसके लिए: ",apply:"आवेदन: ",soon:"आपके राज्य के लिए नीचे केंद्र की योजनाओं की जाँच है। अपने राज्य की योजनाओं के लिए 'और योजनाएँ देखें' में myScheme का आधिकारिक लिंक खोलें।",nocity:"शहर की योजनाएँ फ़िलहाल सिर्फ़ पुणे (PMC) के लिए हैं।",bnote:"कौन आवेदन कर सकता है, यह आधिकारिक पेज पर जाँचें।",smore:"और दिखाएँ",allst:"सभी राज्य और केंद्रशासित प्रदेश",bload:"और योजनाएँ लोड हो रही हैं…",cnt:(n,c)=>`${n} योजनाएँ सूची में, ${c} की पूरी जाँच`}};
 
 // Reasons shown under "Why"
 const R={
@@ -373,7 +373,8 @@ const O={pune:0,gp:1,mh:2,board:3,c:4};return out.sort((x,y)=>x.lvl-y.lvl||O[x.s
 const STATES=[["Andaman and Nicobar Islands", "अंडमान और निकोबार द्वीपसमूह"], ["Andhra Pradesh", "आंध्र प्रदेश"], ["Arunachal Pradesh", "अरुणाचल प्रदेश"], ["Assam", "असम"], ["Bihar", "बिहार"], ["Chandigarh", "चंडीगढ़"], ["Chhattisgarh", "छत्तीसगढ़"], ["Dadra and Nagar Haveli and Daman and Diu", "दादरा और नगर हवेली और दमन और दीव"], ["Delhi", "दिल्ली"], ["Goa", "गोवा"], ["Gujarat", "गुजरात"], ["Haryana", "हरियाणा"], ["Himachal Pradesh", "हिमाचल प्रदेश"], ["Jammu and Kashmir", "जम्मू और कश्मीर"], ["Jharkhand", "झारखंड"], ["Karnataka", "कर्नाटक"], ["Kerala", "केरल"], ["Ladakh", "लद्दाख"], ["Lakshadweep", "लक्षद्वीप"], ["Madhya Pradesh", "मध्य प्रदेश"], ["Maharashtra", "महाराष्ट्र"], ["Manipur", "मणिपुर"], ["Meghalaya", "मेघालय"], ["Mizoram", "मिज़ोरम"], ["Nagaland", "नागालैंड"], ["Odisha", "ओडिशा"], ["Puducherry", "पुडुचेरी"], ["Punjab", "पंजाब"], ["Rajasthan", "राजस्थान"], ["Sikkim", "सिक्किम"], ["Tamil Nadu", "तमिलनाडु"], ["Telangana", "तेलंगाना"], ["Tripura", "त्रिपुरा"], ["Uttar Pradesh", "उत्तर प्रदेश"], ["Uttarakhand", "उत्तराखंड"], ["West Bengal", "पश्चिम बंगाल"]];
 const MHI=STATES.findIndex(s=>s[0]=="Maharashtra");
 // directory entries (loaded from data/directory.json) matched by simple audience tags
-let DIR=[];
+let DIR=[],BULK={c:[],st:{}},BIDX={};
+const stKey=i=>"st-"+STATES[i][0].toLowerCase().replace(/[^a-z0-9]+/g,"-");
 function tagOk(k,p){return{sc:p.caste===0,st:p.caste===1,obc:p.caste===2,dis:!!p.f.dis,women:p.g==0,widow:p.g==0&&!!p.f.widow,student:p.occ=="student",senior:p.age>=60,bpl:p.bpl,worker:p.occ=="worker",biz:["biz","vendor","artisan","seek"].includes(p.occ),farmer:p.occ=="farmown"||p.occ=="farmt",rural:p.area==0}[k]}
 function inScope(d,p){if(d.lv=="central")return true;if(d.lv=="gp")return p.area==0&&(!d.st||(d.st=="MH"&&p.mh));if(d.st=="MH")return p.mh;return false}
 function dmatch(a){const p=profile(a);return DIR.filter(d=>d.m.length&&inScope(d,p)&&d.m.every(k=>tagOk(k,p))).map(d=>({s:{id:d.id,sc:d.lv=="state"?(d.st=="MH"?"mh":"c"):d.lv=="central"?"c":d.lv,cat:d.cat,url:d.url,en:[d.en[0],d.en[1],""],hi:[d.hi[0],d.hi[1],""]},lvl:2,why:[],tags:d.m}))}
@@ -410,7 +411,7 @@ if(k=="state"){const v=$("stsel").value;if(v===""){$("err").textContent=L().stpi
 if(k=="gender"&&st.a.gender!=0)st.a.flags=st.a.flags.filter(x=>x!="preg"&&x!="widow");
 if(st.i<steps().length-1){st.i++;render();if(app.getBoundingClientRect().top<0)app.scrollIntoView({block:"start"})}else{st.done=true;render();window.scrollTo({top:0,behavior:"smooth"})}}
 function card(m,t){const d=m.s[st.lang],lv=m.lvl==1;
-return`<article class="s"><div class="k">${m.lvl?`<span class="pill ${lv?"a":"c"}">${esc(lv?t.likely:t.check)}</span>`:""}<span class="cat">${esc(t.sc[m.s.sc||"c"])} · ${esc(t.cats[m.s.cat])}</span></div>
+return`<article class="s"><div class="k">${m.lvl?`<span class="pill ${lv?"a":"c"}">${esc(lv?t.likely:t.check)}</span>`:""}<span class="cat">${esc(m.s.stn!=null?STATES[m.s.stn][st.lang=="hi"?1:0]:t.sc[m.s.sc||"c"])} · ${esc(t.cats[m.s.cat]||t.cats.other)}</span></div>
 <h4>${esc(d[0])}</h4><p>${esc(d[1])}</p>${m.tags?`<p class="why"><b>${esc(t.fits)}</b>${esc(m.tags.map(k=>TAG[k][st.lang=="hi"?1:0]).join(", "))}</p>`:m.why.length?`<p class="why"><b>${esc(t.why)}</b>${esc(m.why.map(r=>R[r][st.lang=="hi"?1:0]).join("; "))}${st.lang=="hi"?"।":"."}</p>`:""}
 ${d[2]?`<p class="chk"><b>${esc(t.chk)}</b>${esc(d[2])}</p>`:""}${d[3]?`<p class="chk"><b>${esc(t.apply)}</b>${esc(d[3])}</p>`:""}${m.s.url?`<a href="${esc(m.s.url)}" target="_blank" rel="noopener">${esc(t.link)} ↗</a>`:""}</article>`}
 let last=[];
@@ -428,24 +429,36 @@ $("browse").addEventListener("click",()=>{st.view="browse";render();window.scrol
 $("again").addEventListener("click",()=>{st.done=false;st.i=0;st.a={flags:[]};render()});
 $("copy")?.addEventListener("click",async e=>{const b=e.currentTarget,txt=t.share+"\n"+m.map(x=>`• ${x.s[st.lang][0]}: ${x.s[st.lang][1]}${x.s.url?" "+x.s.url:""}`).join("\n")+"\n\n"+t.wafoot+" "+SITE;
 try{await navigator.clipboard.writeText(txt);b.textContent=t.copied}catch(_){b.textContent=t.copyfail}})}
-function allItems(){return S.map(s=>({s,lvl:0,why:[],lv:s.lv||(s.sc=="mh"?"state":s.sc=="pune"?"city":"central")})).concat(DIR.map(d=>({s:{id:d.id,sc:d.lv=="state"?"mh":d.lv=="central"?"c":d.lv,cat:d.cat,url:d.url,en:[d.en[0],d.en[1],""],hi:[d.hi[0],d.hi[1],""]},lvl:0,why:[],lv:d.lv,tags:d.m.length?d.m:null})))}
+function bulkItem(r,stn){const u="https://www.myscheme.gov.in/schemes/"+r[0];return{s:{id:r[0],sc:"c",stn,cat:r[3],url:u,en:[r[1],r[2],T.en.bnote],hi:[r[1],r[2],T.hi.bnote]},lvl:0,why:[],lv:stn==null?"central":"state"}}
+function allItems(){const base=S.map(s=>({s,lvl:0,why:[],lv:s.lv||(s.sc=="mh"?"state":s.sc=="pune"?"city":"central")})).concat(DIR.map(d=>({s:{id:d.id,sc:d.lv=="state"?"mh":d.lv=="central"?"c":d.lv,cat:d.cat,url:d.url,en:[d.en[0],d.en[1],""],hi:[d.hi[0],d.hi[1],""]},lvl:0,why:[],lv:d.lv,tags:d.m.length?d.m:null})));
+const have=new Set(base.map(x=>(x.s.url||"").split("/schemes/")[1]).filter(Boolean));const out=base.slice();
+BULK.c.forEach(r=>{if(!have.has(r[0])){have.add(r[0]);out.push(bulkItem(r,null))}});
+Object.keys(BULK.st).forEach(i=>BULK.st[i].forEach(r=>{if(!have.has(r[0])){have.add(r[0]);out.push(bulkItem(r,+i))}}));return out}
+function loadState(i,cb){if(i==null||i===""||BULK.st[i]){cb&&cb();return}const k=stKey(+i);if(!BIDX[k]){BULK.st[i]=[];cb&&cb();return}
+fetch("data/all/"+k+".json").then(r=>r.json()).then(d=>{BULK.st[i]=d;cb&&cb()}).catch(()=>{BULK.st[i]=[];cb&&cb()})}
 const LV=["central","state","city","gp","board"];
-function browse(){const t=L(),b=st.b||(st.b={q:"",lv:"",cat:""});const lvn={central:t.sc.c,state:t.sc.mh,city:t.sc.pune,gp:t.sc.gp,board:t.sc.board};
-const cats=[...new Set(allItems().map(x=>x.s.cat))];
+function browse(){const t=L(),b=st.b||(st.b={q:"",lv:"",cat:"",st:st.a.state!=null?String(st.a.state):"",n:40});const lvn={central:t.sc.c,state:t.sc.mh.replace(/.*/,st.lang=="hi"?"राज्य":"State"),city:t.sc.pune,gp:t.sc.gp,board:t.sc.board};
+const cats=Object.keys(t.cats);
 app.innerHTML=`<h2>${esc(t.browse)}</h2><input id="bq" type="search" placeholder="${esc(t.q2)}" value="${esc(b.q)}">
-<div class="frow"><select id="blv" aria-label="${esc(t.allv)}"><option value="">${esc(t.allv)}</option>${LV.map(v=>`<option value="${v}"${b.lv==v?" selected":""}>${esc(lvn[v])}</option>`).join("")}</select>
+<div class="frow"><select id="bst" aria-label="${esc(t.allst)}"><option value="">${esc(t.allst)}</option>${STATES.map((x,j)=>`<option value="${j}"${b.st===String(j)?" selected":""}>${esc(st.lang=="hi"?x[1]:x[0])}</option>`).join("")}</select>
+<select id="blv" aria-label="${esc(t.allv)}"><option value="">${esc(t.allv)}</option>${LV.map(v=>`<option value="${v}"${b.lv==v?" selected":""}>${esc(lvn[v])}</option>`).join("")}</select>
 <select id="bcat" aria-label="${esc(t.allc)}"><option value="">${esc(t.allc)}</option>${cats.map(c=>`<option value="${c}"${b.cat==c?" selected":""}>${esc(t.cats[c])}</option>`).join("")}</select></div>
-<p class="step" id="bn"></p><div class="list" id="bl"></div>
+<p class="step" id="bn"></p><div class="list" id="bl"></div><div class="acts"><button type="button" class="btn ghost" id="bmore" hidden>${esc(t.smore)}</button></div>
 <div class="list" style="margin-top:12px"><a class="s lnk" href="https://www.myscheme.gov.in/search" target="_blank" rel="noopener">${esc(t.myscen)} ↗</a></div>
 <div class="acts"><button type="button" class="btn ghost" id="bback">${esc(st.done?t.back:t.back2)}</button></div>`;
-const draw=()=>{const q=b.q.trim().toLowerCase();const items=allItems().filter(x=>(!b.lv||x.lv==b.lv)&&(!b.cat||x.s.cat==b.cat)&&(!q||(x.s.en[0]+" "+x.s.en[1]+" "+x.s.hi[0]+" "+x.s.hi[1]).toLowerCase().includes(q)));
-$("bn").textContent=t.shown(items.length);$("bl").innerHTML=items.map(x=>card(Object.assign({},x,{why:[],tags:null,lvl:0}),t)).join("")};
-$("bq").addEventListener("input",e=>{b.q=e.target.value;draw()});$("blv").addEventListener("change",e=>{b.lv=e.target.value;draw()});$("bcat").addEventListener("change",e=>{b.cat=e.target.value;draw()});
-$("bback").addEventListener("click",()=>{st.view="";render()});draw()}
+const MHS=new Set(["mh","pune","board"]);
+const draw=()=>{const q=b.q.trim().toLowerCase(),sv=b.st===""?null:+b.st;const items=allItems().filter(x=>{if(sv!=null){if(x.s.stn!=null&&x.s.stn!==sv)return false;if(x.s.stn==null&&MHS.has(x.s.sc)&&sv!==MHI)return false}
+return(!b.lv||x.lv==b.lv)&&(!b.cat||x.s.cat==b.cat)&&(!q||(x.s.en[0]+" "+x.s.en[1]+" "+x.s.hi[0]+" "+x.s.hi[1]).toLowerCase().includes(q))});
+$("bn").textContent=t.shown(items.length);$("bl").innerHTML=items.slice(0,b.n).map(x=>card(Object.assign({},x,{why:[],tags:null,lvl:0}),t)).join("");$("bmore").hidden=items.length<=b.n};
+$("bq").addEventListener("input",e=>{b.q=e.target.value;b.n=40;draw()});$("blv").addEventListener("change",e=>{b.lv=e.target.value;b.n=40;draw()});$("bcat").addEventListener("change",e=>{b.cat=e.target.value;b.n=40;draw()});
+$("bst").addEventListener("change",e=>{b.st=e.target.value;b.n=40;$("bn").textContent=t.bload;loadState(b.st,draw)});
+$("bmore").addEventListener("click",()=>{b.n+=40;draw()});
+$("bback").addEventListener("click",()=>{st.view="";render()});loadState(b.st,draw)}
 $("l-hi").addEventListener("click",()=>{st.lang="hi";render()});
 $("l-en").addEventListener("click",()=>{st.lang="en";render()});
 $("hbrowse").addEventListener("click",()=>{st.view="browse";render()});
 fetch("data/directory.json").then(r=>r.json()).then(d=>{if(Array.isArray(d)){DIR=d;render()}}).catch(()=>{});
+fetch("data/all/index.json").then(r=>r.json()).then(i=>{BIDX=i;return fetch("data/all/central.json")}).then(r=>r.json()).then(d=>{BULK.c=d;if(st.view=="browse")render()}).catch(()=>{});
 render();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
