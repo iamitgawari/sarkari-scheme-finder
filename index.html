@@ -435,7 +435,7 @@ const have=new Set(base.map(x=>(x.s.url||"").split("/schemes/")[1]).filter(Boole
 BULK.c.forEach(r=>{if(!have.has(r[0])){have.add(r[0]);out.push(bulkItem(r,null))}});
 Object.keys(BULK.st).forEach(i=>BULK.st[i].forEach(r=>{if(!have.has(r[0])){have.add(r[0]);out.push(bulkItem(r,+i))}}));return out}
 function loadState(i,cb){if(i==null||i===""||BULK.st[i]){cb&&cb();return}const k=stKey(+i);if(!BIDX[k]){BULK.st[i]=[];cb&&cb();return}
-fetch("data/all/"+k+".json").then(r=>r.json()).then(d=>{BULK.st[i]=d;cb&&cb()}).catch(()=>{BULK.st[i]=[];cb&&cb()})}
+fetch("data/all/"+k+".json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{BULK.st[i]=d;cb&&cb()}).catch(()=>{BULK.st[i]=[];cb&&cb()})}
 const LV=["central","state","city","gp","board"];
 function browse(){const t=L(),b=st.b||(st.b={q:"",lv:"",cat:"",st:st.a.state!=null?String(st.a.state):"",n:40});const lvn={central:t.sc.c,state:t.sc.mh.replace(/.*/,st.lang=="hi"?"राज्य":"State"),city:t.sc.pune,gp:t.sc.gp,board:t.sc.board};
 const cats=Object.keys(t.cats);
@@ -457,8 +457,8 @@ $("bback").addEventListener("click",()=>{st.view="";render()});loadState(b.st,dr
 $("l-hi").addEventListener("click",()=>{st.lang="hi";render()});
 $("l-en").addEventListener("click",()=>{st.lang="en";render()});
 $("hbrowse").addEventListener("click",()=>{st.view="browse";render()});
-fetch("data/directory.json").then(r=>r.json()).then(d=>{if(Array.isArray(d)){DIR=d;render()}}).catch(()=>{});
-fetch("data/all/index.json").then(r=>r.json()).then(i=>{BIDX=i;return fetch("data/all/central.json")}).then(r=>r.json()).then(d=>{BULK.c=d;if(st.view=="browse")render()}).catch(()=>{});
+fetch("data/directory.json",{cache:"no-cache"}).then(r=>r.json()).then(d=>{if(Array.isArray(d)){DIR=d;render()}}).catch(()=>{});
+fetch("data/all/index.json",{cache:"no-cache"}).then(r=>r.json()).then(i=>{BIDX=i;return fetch("data/all/central.json",{cache:"no-cache"})}).then(r=>r.json()).then(d=>{BULK.c=d;if(st.view=="browse")render()}).catch(()=>{});
 render();
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 }
